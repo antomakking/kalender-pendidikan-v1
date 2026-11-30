@@ -217,8 +217,8 @@ interface MonthViewProps {
   todayStr: string;
   searchQuery?: string;
   onSelectEvent: (event: AcademicEvent) => void;
-  onSelectDate: (dateStr: string, category?: EventCategory) => void;
-  onRescheduleEvent: (eventId: string, newStartDate: string) => void;
+  onSelectDate?: (dateStr: string, category?: EventCategory) => void;
+  onRescheduleEvent?: (eventId: string, newStartDate: string) => void;
 }
 
 export const MonthView: React.FC<MonthViewProps> = ({
@@ -295,7 +295,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
     setDragOverDate(null);
     setDraggingEventId(null);
 
-    if (eventId) {
+    if (eventId && onRescheduleEvent) {
       onRescheduleEvent(eventId, dateStr);
     }
   };
@@ -345,17 +345,17 @@ export const MonthView: React.FC<MonthViewProps> = ({
             return (
               <div
                 key={dateStr}
-                onDragOver={(e) => handleDragOver(e, dateStr)}
-                onDragLeave={(e) => handleDragLeave(e, dateStr)}
-                onDrop={(e) => handleDrop(e, dateStr)}
+                onDragOver={onRescheduleEvent ? (e) => handleDragOver(e, dateStr) : undefined}
+                onDragLeave={onRescheduleEvent ? (e) => handleDragLeave(e, dateStr) : undefined}
+                onDrop={onRescheduleEvent ? (e) => handleDrop(e, dateStr) : undefined}
                 onClick={() => {
                   if (dayEvents.length > 0) {
                     onSelectEvent(dayEvents[0]);
-                  } else {
+                  } else if (onSelectDate) {
                     onSelectDate(dateStr);
                   }
                 }}
-                className={`grow min-w-0 min-h-[118px] p-2 rounded-xl transition-all flex flex-col justify-between cursor-pointer group relative overflow-visible hover:z-30 w-full ${
+                className={`grow min-w-0 min-h-[118px] p-2 rounded-xl transition-all flex flex-col justify-between ${dayEvents.length > 0 || onSelectDate ? 'cursor-pointer' : 'cursor-default'} group relative overflow-visible hover:z-30 w-full ${
                   isDragOver
                     ? 'border-2 border-dashed border-emerald-600 dark:border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/80 shadow-md scale-[1.01] ring-2 ring-emerald-500/30 z-10'
                     : hasHoliday
@@ -422,7 +422,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                         Hari Ini
                       </span>
                     )}
-                    {isCurrentMonth && (
+                    {isCurrentMonth && onSelectDate && (
                       <button
                         type="button"
                         onClick={(e) => {
@@ -503,10 +503,12 @@ export const MonthView: React.FC<MonthViewProps> = ({
                                 <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-black bg-amber-400 text-slate-950 border border-amber-300 shadow-2xs">
                                   🎓 {classLabel}
                                 </span>
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-700 hover:bg-emerald-600 text-white transition-colors">
-                                  <Edit className="w-2.5 h-2.5" />
-                                  <span>Edit</span>
-                                </span>
+                                {onSelectDate && (
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-700 hover:bg-emerald-600 text-white transition-colors">
+                                    <Edit className="w-2.5 h-2.5" />
+                                    <span>Edit</span>
+                                  </span>
+                                )}
                               </div>
                             </div>
 
@@ -578,9 +580,9 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     return (
                       <div
                         key={event.id}
-                        draggable={true}
-                        onDragStart={(e) => handleDragStart(e, event)}
-                        onDragEnd={handleDragEnd}
+                        draggable={Boolean(onRescheduleEvent)}
+                        onDragStart={onRescheduleEvent ? (e) => handleDragStart(e, event) : undefined}
+                        onDragEnd={onRescheduleEvent ? handleDragEnd : undefined}
                         onClick={(e) => {
                           e.stopPropagation();
                           onSelectEvent(event);
@@ -602,7 +604,9 @@ export const MonthView: React.FC<MonthViewProps> = ({
                             : ''
                         } ${isBeingDragged ? 'opacity-40 scale-95 ring-2 ring-white' : 'hover:brightness-110 hover:shadow'}`}
                       >
-                        <GripVertical className="w-2.5 h-2.5 opacity-60 group-hover/pill:opacity-100 shrink-0 -ml-0.5" />
+                        {onRescheduleEvent && (
+                          <GripVertical className="w-2.5 h-2.5 opacity-60 group-hover/pill:opacity-100 shrink-0 -ml-0.5" />
+                        )}
                         {event.isRecurring && (
                           <Repeat className="w-2.5 h-2.5 opacity-90 shrink-0" />
                         )}
@@ -658,7 +662,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                 </div>
 
                 {/* Quick hover add button for empty or sparse days (desktop only) */}
-                {isCurrentMonth && dayEvents.length === 0 && !isDragOver && (
+                {isCurrentMonth && dayEvents.length === 0 && !isDragOver && onSelectDate && (
                   <div
                     onClick={(e) => {
                       e.stopPropagation();
@@ -776,15 +780,17 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => onSelectDate(dateStr)}
-                      className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#143c14] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Input</span>
-                    </button>
-                  </div>
+                  {onSelectDate && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => onSelectDate(dateStr)}
+                        className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#143c14] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Input</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Day Event Cards */}
@@ -858,7 +864,9 @@ export const MonthView: React.FC<MonthViewProps> = ({
 
         {monthEvents.length === 0 ? (
           <div className="text-xs text-slate-400 italic bg-slate-50 p-3 rounded-xl border border-dashed border-slate-200">
-            Belum ada agenda khusus yang dijadwalkan pada bulan ini. Silakan klik tanggal atau tombol "Tambah Agenda".
+            {onSelectDate
+              ? 'Belum ada agenda khusus yang dijadwalkan pada bulan ini. Silakan klik tanggal atau tombol "Tambah Agenda".'
+              : 'Belum ada agenda khusus yang dijadwalkan pada bulan ini.'}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">

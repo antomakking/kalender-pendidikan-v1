@@ -16,8 +16,8 @@ interface WeekViewProps {
   todayStr: string;
   searchQuery?: string;
   onSelectEvent: (event: AcademicEvent) => void;
-  onSelectDate: (dateStr: string, category?: EventCategory) => void;
-  onRescheduleEvent: (eventId: string, newStartDate: string) => void;
+  onSelectDate?: (dateStr: string, category?: EventCategory) => void;
+  onRescheduleEvent?: (eventId: string, newStartDate: string) => void;
 }
 
 export const WeekView: React.FC<WeekViewProps> = ({
@@ -66,7 +66,7 @@ export const WeekView: React.FC<WeekViewProps> = ({
     setDragOverDate(null);
     setDraggingEventId(null);
 
-    if (eventId) {
+    if (eventId && onRescheduleEvent) {
       onRescheduleEvent(eventId, dateStr);
     }
   };
@@ -80,7 +80,9 @@ export const WeekView: React.FC<WeekViewProps> = ({
             {formatIndonesianDate(weekDays[6].dateStr)})
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Tarik dan lepas (drag & drop) kartu agenda untuk memindahkan jadwal ke hari lain dengan cepat.
+            {onRescheduleEvent
+              ? 'Tarik dan lepas (drag & drop) kartu agenda untuk memindahkan jadwal ke hari lain dengan cepat.'
+              : 'Rincian jadwal kegiatan akademik sepanjang pekan. Klik kartu agenda untuk melihat informasi lengkap.'}
           </p>
         </div>
       </div>
@@ -95,9 +97,9 @@ export const WeekView: React.FC<WeekViewProps> = ({
           return (
             <div
               key={dateStr}
-              onDragOver={(e) => handleDragOver(e, dateStr)}
-              onDragLeave={(e) => handleDragLeave(e, dateStr)}
-              onDrop={(e) => handleDrop(e, dateStr)}
+              onDragOver={onRescheduleEvent ? (e) => handleDragOver(e, dateStr) : undefined}
+              onDragLeave={onRescheduleEvent ? (e) => handleDragLeave(e, dateStr) : undefined}
+              onDrop={onRescheduleEvent ? (e) => handleDrop(e, dateStr) : undefined}
               className={`border rounded-xl p-4 transition-all relative overflow-hidden ${
                 isDragOver
                   ? 'border-2 border-dashed border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/80 shadow-md ring-2 ring-emerald-500/30'
@@ -208,21 +210,27 @@ export const WeekView: React.FC<WeekViewProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => onSelectDate(dateStr)}
-                    className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-semibold px-2 py-1 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Tambah</span>
-                  </button>
-                </div>
+                {onSelectDate && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => onSelectDate(dateStr)}
+                      className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-semibold px-2 py-1 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Tambah</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Events for this Day */}
               {dayEvents.length === 0 ? (
                 <div className="py-3 text-xs text-slate-400 dark:text-slate-500 italic flex items-center justify-between">
-                  <span>Tidak ada agenda khusus. Anda dapat menarik agenda dari hari lain ke sini.</span>
+                  <span>
+                    {onRescheduleEvent
+                      ? 'Tidak ada agenda khusus. Anda dapat menarik agenda dari hari lain ke sini.'
+                      : 'Tidak ada agenda khusus pada hari ini.'}
+                  </span>
                   {isDragOver && (
                     <span className="text-emerald-700 dark:text-emerald-400 font-semibold text-xs not-italic">
                       Lepaskan agenda di sini ↓
@@ -246,12 +254,18 @@ export const WeekView: React.FC<WeekViewProps> = ({
                     return (
                       <div
                         key={evt.id}
-                        draggable={true}
-                        onDragStart={(e) => handleDragStart(e, evt)}
-                        onDragEnd={handleDragEnd}
+                        draggable={Boolean(onRescheduleEvent)}
+                        onDragStart={onRescheduleEvent ? (e) => handleDragStart(e, evt) : undefined}
+                        onDragEnd={onRescheduleEvent ? handleDragEnd : undefined}
                         onClick={() => onSelectEvent(evt)}
-                        title="Tahan & geser untuk menjadwalkan ulang ke tanggal lain"
-                        className={`p-3 rounded-xl border transition-all cursor-grab active:cursor-grabbing hover:shadow-xs select-none group/card ${cat.borderColor} bg-white dark:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 ${
+                        title={
+                          onRescheduleEvent
+                            ? 'Tahan & geser untuk menjadwalkan ulang ke tanggal lain'
+                            : 'Klik untuk melihat rincian agenda'
+                        }
+                        className={`p-3 rounded-xl border transition-all ${
+                          onRescheduleEvent ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+                        } hover:shadow-xs select-none group/card ${cat.borderColor} bg-white dark:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 ${
                           isSearchMatch
                             ? 'ring-2 ring-amber-400 border-amber-400 shadow-md'
                             : ''
@@ -265,7 +279,9 @@ export const WeekView: React.FC<WeekViewProps> = ({
                           return (
                             <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <GripVertical className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover/card:text-slate-600 dark:group-hover/card:text-slate-300 shrink-0" />
+                                {onRescheduleEvent && (
+                                  <GripVertical className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover/card:text-slate-600 dark:group-hover/card:text-slate-300 shrink-0" />
+                                )}
                                 <span
                                   className={`px-2 py-0.5 rounded text-[10px] font-bold text-white shadow-2xs flex items-center gap-1 ${cat.bgSolid}`}
                                 >

@@ -19,7 +19,7 @@ interface YearViewProps {
   todayStr: string;
   searchQuery?: string;
   onSelectEvent: (event: AcademicEvent) => void;
-  onSelectDate: (dateStr: string, category?: EventCategory) => void;
+  onSelectDate?: (dateStr: string, category?: EventCategory) => void;
   onJumpToMonth: (year: number, month: number) => void;
 }
 
@@ -279,12 +279,12 @@ export const YearView: React.FC<YearViewProps> = ({
                         onClick={() => {
                           if (dayEvents.length > 0) {
                             onSelectEvent(dayEvents[0]);
-                          } else {
+                          } else if (onSelectDate) {
                             onSelectDate(dateStr);
                           }
                         }}
                         style={multiGradient ? { background: multiGradient } : undefined}
-                        className={`py-1 rounded-md flex flex-col items-center justify-center cursor-pointer transition-all relative group/day hover:z-50 ${
+                        className={`py-1 rounded-md flex flex-col items-center justify-center ${dayEvents.length > 0 || onSelectDate ? 'cursor-pointer' : 'cursor-default'} transition-all relative group/day hover:z-50 ${
                           isToday
                             ? 'bg-[#143c14] dark:bg-emerald-700 text-white font-black ring-2 ring-[#ffcc00]'
                             : multiGradient

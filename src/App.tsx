@@ -734,8 +734,8 @@ export default function App() {
         onExportICal={() => setIsExportModalOpen(true)}
         onOpenNotificationModal={() => setIsNotificationModalOpen(true)}
         tomorrowEventsCount={tomorrowEvents.length}
-        isManagerUnlocked={isManagerUnlocked}
-        remainingSeconds={sessionRemainingSeconds}
+        isManagerUnlocked={false}
+        remainingSeconds={0}
         onLockSession={handleLockSession}
         onOpenPinSettings={handleOpenPinSettings}
       />
@@ -808,7 +808,6 @@ export default function App() {
                       setSemester('all');
                       setClassFilter('all');
                     }}
-                    onAddEvent={() => handleOpenAddEvent()}
                   />
                 </div>
               ) : (
@@ -852,8 +851,6 @@ export default function App() {
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
                           onSelectEvent={(evt) => setSelectedEvent(evt)}
-                          onSelectDate={(dateStr) => handleOpenAddEvent(dateStr)}
-                          onRescheduleEvent={handleRescheduleEvent}
                         />
                       )}
 
@@ -864,7 +861,6 @@ export default function App() {
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
                           onSelectEvent={(evt) => setSelectedEvent(evt)}
-                          onSelectDate={(dateStr) => handleOpenAddEvent(dateStr)}
                           onJumpToMonth={handleJumpToMonth}
                         />
                       )}
@@ -876,8 +872,6 @@ export default function App() {
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
                           onSelectEvent={(evt) => setSelectedEvent(evt)}
-                          onSelectDate={(dateStr) => handleOpenAddEvent(dateStr)}
-                          onRescheduleEvent={handleRescheduleEvent}
                         />
                       )}
 
@@ -891,7 +885,6 @@ export default function App() {
                             setCategoryFilter('all');
                             setSemester('all');
                           }}
-                          onAddEvent={() => handleOpenAddEvent()}
                           onSelectEvent={(evt) => setSelectedEvent(evt)}
                         />
                       )}
@@ -958,8 +951,6 @@ export default function App() {
         event={selectedEvent}
         events={events}
         onClose={() => setSelectedEvent(null)}
-        onEdit={handleEditEventFromDetail}
-        onDelete={handleDeleteEvent}
         onSelectEvent={(evt) => setSelectedEvent(evt)}
       />
 
