@@ -3,6 +3,29 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { kegiatanResmi } from './src/data/kegiatanResmi.ts';
+import { bangunDataSinkron } from './src/sync/kaldikSinkron.ts';
+
+/**
+ * JANGAN DIHAPUS — sinkron ke SIMPEL IQIS (lihat SINKRON-SIMPEL.md).
+ *
+ * Setiap `vite build` (termasuk build otomatis Vercel sesudah commit dari AI Studio) menulis `kaldik-sinkron.json` ke
+ * folder hasil build. SIMPEL membaca https://kaldik.smk.iqis.sch.id/kaldik-sinkron.json dan menyalin kegiatannya ke
+ * Kalender Pendidikan SMKIT di SIMPEL. Tanpa plugin ini SIMPEL berhenti menyalin (dan memberi tahu petugas IT).
+ */
+const kaldikSinkronPlugin = (): Plugin => ({
+  name: 'kaldik-sinkron',
+  apply: 'build',
+  generateBundle() {
+    const data = bangunDataSinkron(kegiatanResmi(), process.env.VERCEL_GIT_COMMIT_SHA || null);
+
+    this.emitFile({
+      type: 'asset',
+      fileName: 'kaldik-sinkron.json',
+      source: JSON.stringify(data, null, 1),
+    });
+  },
+});
 
 // Plugin to ensure server.ws and environments safely handle send calls when HMR is disabled in AI Studio
 const safeWsPlugin = (): Plugin => ({
@@ -43,6 +66,7 @@ export default defineConfig(() => {
     base: './',
     plugins: [
       safeWsPlugin(),
+      kaldikSinkronPlugin(),
       react(),
       tailwindcss(),
       VitePWA({

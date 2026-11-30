@@ -22,6 +22,7 @@ import { WeekView } from './components/WeekView.tsx';
 import { YearView } from './components/YearView.tsx';
 import { EmptyState } from './components/EmptyState.tsx';
 import { INITIAL_EVENTS } from './data/seedEvents.ts';
+import { kegiatanResmi } from './data/kegiatanResmi.ts';
 import { AcademicEvent, CalendarView, ClassFilter, ClassLevel, EventCategory, SemesterFilter } from './types.ts';
 import {
   CATEGORIES_CONFIG,
@@ -245,15 +246,8 @@ export default function App() {
     } catch (e) {
       console.error('Failed to load events from storage', e);
     }
-    return deduplicateEvents(
-      INITIAL_EVENTS.filter(
-        (e) =>
-          e &&
-          typeof e.title === 'string' &&
-          !e.title.toLowerCase().includes('p5') &&
-          !(typeof e.description === 'string' && e.description.toLowerCase().includes('p5'))
-      )
-    );
+    // Sama persis dengan isi `kaldik-sinkron.json` yang disalin ke SIMPEL IQIS (lihat SINKRON-SIMPEL.md).
+    return kegiatanResmi();
   });
 
   // Dark Mode State & Effect (Default to light mode when opening for the first time)
