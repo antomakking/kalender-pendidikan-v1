@@ -387,7 +387,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                       className={`text-xs tabular-nums leading-none ${
                         isToday
                           ? 'w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold shadow-xs'
-                          : isSunday
+                          : isSunday || hasHoliday
                           ? 'text-red-600 dark:text-red-400 font-bold'
                           : isCurrentMonth
                           ? 'text-slate-800 dark:text-slate-200 font-semibold'
@@ -731,16 +731,16 @@ export const MonthView: React.FC<MonthViewProps> = ({
                   <div className="flex items-center gap-2">
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shadow-2xs tabular-nums ${
-                        dayEvents.length > 1
-                          ? 'text-white ring-1 ring-white/40'
-                          : isToday
+                        isToday
                           ? 'bg-[#143c14] text-[#ffcc00] ring-1 ring-emerald-700'
                           : hasHoliday || isSunday
                           ? 'bg-red-600 text-white'
+                          : dayEvents.length > 1
+                          ? 'text-white ring-1 ring-white/40'
                           : 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
                       }`}
                       style={
-                        dayEvents.length > 1
+                        dayEvents.length > 1 && !isToday && !hasHoliday && !isSunday
                           ? { background: getMultiEventGradient(dayEvents, monthEvents, '135deg') }
                           : undefined
                       }
@@ -749,7 +749,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`text-xs font-bold ${isSunday ? 'text-red-700 dark:text-red-400' : 'text-slate-900 dark:text-slate-100'}`}>
+                        <span className={`text-xs font-bold ${isSunday || hasHoliday ? 'text-red-700 dark:text-red-400' : 'text-slate-900 dark:text-slate-100'}`}>
                           {dayName}
                         </span>
                         {isKBM && (
