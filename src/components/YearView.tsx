@@ -384,9 +384,16 @@ export const YearView: React.FC<YearViewProps> = ({
                       );
 
                       // Format concise date badge (e.g. 1-10 Okt)
+                      // Kegiatan lintas bulan ditulis lengkap (mis. 28 Sep–16 Okt) agar tidak terbaca "28–16 Sep".
+                      const endDateStr = evt.endDate || evt.startDate;
                       const sDay = parseInt(evt.startDate.slice(8), 10);
-                      const eDay = parseInt(evt.endDate.slice(8), 10);
-                      const dateRangeText = sDay === eDay ? `${sDay}` : `${sDay}–${eDay}`;
+                      const eDay = parseInt(endDateStr.slice(8), 10);
+                      const sMon = MONTH_NAMES_ID[parseInt(evt.startDate.slice(5, 7), 10) - 1].slice(0, 3);
+                      const eMon = MONTH_NAMES_ID[parseInt(endDateStr.slice(5, 7), 10) - 1].slice(0, 3);
+                      const sameMonth = evt.startDate.slice(0, 7) === endDateStr.slice(0, 7);
+                      const dateRangeText = sameMonth
+                        ? `${sDay === eDay ? sDay : `${sDay}–${eDay}`} ${sMon}`
+                        : `${sDay} ${sMon}–${eDay} ${eMon}`;
 
                       return (
                         <div
@@ -402,7 +409,7 @@ export const YearView: React.FC<YearViewProps> = ({
                             🎓 {classShort}
                           </span>
                           <span className="text-[9px] opacity-85 shrink-0 tabular-nums font-mono">
-                            {dateRangeText} {MONTH_NAMES_ID[month].slice(0, 3)}
+                            {dateRangeText}
                           </span>
                         </div>
                       );
