@@ -260,11 +260,15 @@ export const YearView: React.FC<YearViewProps> = ({
                     const isMultiEvent = dayEvents.length > 1;
 
                     // Determine the visual color style for this day based on its event in this month
-                    const primaryEvent = dayEvents[0];
-                    const eventStyle = primaryEvent
+                    // Tanggal merah: hari libur selalu tampil merah penuh, mengalahkan warna agenda lain di hari itu.
+                    const holidayEvent = dayEvents.find((e) => e.category === 'holiday' || e.isOfficialHoliday);
+                    const primaryEvent = holidayEvent ?? dayEvents[0];
+                    const eventStyle = holidayEvent
+                      ? HOLIDAY_COLOR_STYLE
+                      : primaryEvent
                       ? getEventColorInMonth(primaryEvent, monthEvents)
                       : null;
-                    const multiGradient = isMultiEvent
+                    const multiGradient = isMultiEvent && !holidayEvent
                       ? getYearMultiEventGradient(dayEvents, monthEvents, '135deg')
                       : undefined;
 
@@ -277,8 +281,8 @@ export const YearView: React.FC<YearViewProps> = ({
                       <div
                         key={dateStr}
                         onClick={() => {
-                          if (dayEvents.length > 0) {
-                            onSelectEvent(dayEvents[0]);
+                          if (primaryEvent) {
+                            onSelectEvent(primaryEvent);
                           } else if (onSelectDate) {
                             onSelectDate(dateStr);
                           }
