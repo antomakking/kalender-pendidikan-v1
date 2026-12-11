@@ -1,53 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Bell,
-  Calendar,
-  Clock,
   Download,
-  Lock,
-  LockOpen,
   MoreVertical,
-  Plus,
   Printer,
-  ShieldCheck,
-  Smartphone,
   Sun,
   Moon,
-  X,
 } from 'lucide-react';
-import { formatRemainingTime } from '../utils/securityUtils.ts';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
 
 interface HeaderProps {
   academicYear?: string;
   isDarkMode?: boolean;
   onToggleDarkMode?: () => void;
-  onAddEvent: () => void;
   onOpenPrint: () => void;
-  onOpenStandaloneExport?: () => void;
   onExportICal?: () => void;
   onOpenNotificationModal?: () => void;
   tomorrowEventsCount?: number;
-  isManagerUnlocked?: boolean;
-  remainingSeconds?: number;
-  onLockSession?: () => void;
-  onOpenPinSettings?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   academicYear = '2026/2027',
   isDarkMode = false,
   onToggleDarkMode,
-  onAddEvent,
   onOpenPrint,
-  onOpenStandaloneExport,
   onExportICal,
   onOpenNotificationModal,
   tomorrowEventsCount = 0,
-  isManagerUnlocked = false,
-  remainingSeconds = 0,
-  onLockSession,
-  onOpenPinSettings,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -89,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Zone 2: Desktop Navigation Links & Manager Mode Status (Hidden on mobile) */}
+        {/* Zone 2: Desktop Navigation Links &  (Hidden on mobile) */}
         <nav className="hidden xl:flex items-center gap-6 text-xs font-bold text-blue-100 shrink-0">
           <a href="#kalender" className="text-[#ffcc00] hover:text-white transition-colors">
             Kalender Akademik
@@ -97,18 +75,6 @@ export const Header: React.FC<HeaderProps> = ({
           <a href="#agenda-mendatang" className="hover:text-[#ffcc00] transition-colors">
             Agenda Mendatang
           </a>
-          {isManagerUnlocked && (
-            <div
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] shadow-2xs font-semibold"
-              title="Sesi pengelola akan logout otomatis per 15 menit untuk keamanan"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ffcc00]" />
-              <span>Mode Pengelola</span>
-              <span className="font-mono font-bold text-white bg-emerald-950/80 px-1.5 py-0.2 rounded text-[10px] border border-emerald-500/40">
-                {formatRemainingTime(remainingSeconds)}
-              </span>
-            </div>
-          )}
         </nav>
 
         {/* Zone 3: Desktop Full Actions (Visible on lg and larger) */}
