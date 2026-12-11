@@ -40,7 +40,7 @@ import {
   setSessionUnlocked,
 } from './utils/securityUtils.ts';
 
-const STORAGE_KEY = 'smk_it_kalender_events_full_2526_2627_v17';
+const STORAGE_KEY = 'smk_it_kalender_events_full_2526_2627_v18';
 const TODAY_STR = formatDateToISO(new Date());
 
 const VIEW_ORDER: Record<CalendarView, number> = {
@@ -78,6 +78,7 @@ export default function App() {
       localStorage.removeItem('smk_it_kalender_events_full_2526_2627_v14');
       localStorage.removeItem('smk_it_kalender_events_full_2526_2627_v15');
       localStorage.removeItem('smk_it_kalender_events_full_2526_2627_v16');
+      localStorage.removeItem('smk_it_kalender_events_full_2526_2627_v17');
 
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
