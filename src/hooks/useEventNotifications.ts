@@ -66,8 +66,8 @@ export function useEventNotifications({
       try {
         const notification = new window.Notification(title, {
           body,
-          icon: './icon.svg',
-          badge: './icon.svg',
+          icon: './icon-192.png',
+          badge: './favicon-32x32.png',
           tag: `event-h1-${event.id}`,
           requireInteraction: false,
         });

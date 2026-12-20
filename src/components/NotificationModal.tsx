@@ -80,7 +80,7 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
             {permission !== 'granted' && permission !== 'unsupported' && (
               <button
                 onClick={onRequestPermission}
-                className="px-3 py-1.5 text-xs font-extrabold text-slate-950 bg-[#ffcc00] hover:bg-[#eab308] rounded-lg shadow-2xs transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-xs font-extrabold text-slate-950 bg-gold-400 hover:bg-gold-500 rounded-lg shadow-2xs transition-colors cursor-pointer"
               >
                 Aktifkan Sekarang
               </button>
@@ -107,9 +107,9 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
             <span className="text-[11px] text-slate-500 font-medium">Uji kemampuan notifikasi di browser Anda:</span>
             <button
               onClick={onSendTestNotification}
-              className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-white bg-[#143c14] hover:bg-[#0b240b] rounded-lg transition-colors cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-white bg-brand-900 hover:bg-brand-950 rounded-lg transition-colors cursor-pointer shadow-2xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#ffcc00]" />
+              <Sparkles className="w-3.5 h-3.5 text-gold-400" />
               <span>Tes Notifikasi Pop-up</span>
             </button>
           </div>
@@ -149,7 +149,7 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
                     <h4 className="text-xs font-bold text-slate-900 mt-0.5">{evt.title}</h4>
                     <p className="text-[11px] text-slate-500 line-clamp-1">{evt.description || evt.audience}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-[#143c14] bg-[#ffcc00] px-2 py-1 rounded-lg shrink-0">
+                  <span className="text-[10px] font-bold text-brand-900 bg-gold-400 px-2 py-1 rounded-lg shrink-0">
                     Buka →
                   </span>
                 </div>

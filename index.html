@@ -2,71 +2,36 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Safeguard against unhandled websocket send errors when HMR is disconnected
-      (function() {
-        const origConsoleError = console.error;
-        console.error = function(...args) {
-          if (args.length > 0) {
-            const first = String(args[0] || '');
-            const second = args[1] ? String(args[1] || '') : '';
-            if (
-              (first.includes('[vite]') && (first.includes('send') || second.includes('send'))) ||
-              first.includes("reading 'send'") ||
-              second.includes("reading 'send'")
-            ) {
-              return; // Silently suppress disconnected HMR socket send errors
-            }
-          }
-          return origConsoleError.apply(console, args);
-        };
-      })();
-
-      window.addEventListener('error', function(e) {
-        if (e && e.message && e.message.includes("reading 'send'")) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      }, true);
-      window.addEventListener('unhandledrejection', function(e) {
-        if (e && e.reason && String(e.reason).includes("reading 'send'")) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      }, true);
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Kalender Akademik SMK IT Ibnul Qayyim Makassar</title>
-    <meta name="description" content="Sistem Informasi Kalender Akademik interaktif modern untuk SMK IT Ibnul Qayyim Makassar dengan tampilan tahunan, bulanan, mingguan, agenda mendatang, filter kategori, dan cetak." />
-    
-    <!-- PWA / Mobile App Capabilities -->
-    <meta name="theme-color" content="#143c14" />
+    <title>Kalender Pendidikan · SMK IT Ibnul Qayyim Makassar</title>
+    <meta name="description" content="Kalender Pendidikan resmi SMK Islam Terpadu Ibnul Qayyim Makassar: tampilan tahunan, bulanan, pekanan, daftar agenda, hari efektif belajar, dan cetak PDF." />
+
+    <!-- Aplikasi (PWA) -->
+    <meta name="theme-color" content="#0f3d1e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="KaldikSMKIT" />
-    <link rel="manifest" href="/manifest.json" />
-    
-    <!-- Favicon & Touch Icons -->
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="apple-mobile-web-app-title" content="Kaldik SMKIT" />
+
+    <!-- Ikon: logo SMK Islam Terpadu Ibnul Qayyim -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph & Social Cards -->
-    <meta property="og:title" content="Kalender Akademik SMK IT Ibnul Qayyim Makassar" />
-    <meta property="og:description" content="Sistem Informasi Kalender Akademik interaktif modern untuk SMK IT Ibnul Qayyim Makassar dengan tampilan tahunan, bulanan, mingguan, agenda mendatang, filter kategori, dan cetak." />
+    <!-- Kartu media sosial -->
+    <meta property="og:title" content="Kalender Pendidikan · SMK IT Ibnul Qayyim Makassar" />
+    <meta property="og:description" content="Kalender Pendidikan resmi SMK Islam Terpadu Ibnul Qayyim Makassar." />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+  <body class="font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

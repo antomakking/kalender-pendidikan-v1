@@ -71,7 +71,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-[#143c14]/20 dark:border-emerald-800/60 relative animate-modal-slide-in"
+        className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-brand-900/20 dark:border-emerald-800/60 relative animate-modal-slide-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -105,17 +105,17 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                     onClick={() => onSelectEvent && onSelectEvent(item)}
                     className={`p-2 rounded-lg transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                       isCurrent
-                        ? 'bg-[#143c14] text-white border-[#143c14] shadow-xs'
+                        ? 'bg-brand-900 text-white border-brand-900 shadow-xs'
                         : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate min-w-0 flex-1">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${isCurrent ? 'bg-[#ffcc00]' : 'bg-emerald-500'}`} />
+                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${isCurrent ? 'bg-gold-400' : 'bg-emerald-500'}`} />
                       <span className="text-xs font-bold truncate">{item.title}</span>
                       <span
                         className={`text-[9.5px] font-black px-1.5 py-0.2 rounded shrink-0 ${
                           isCurrent
-                            ? 'bg-[#ffcc00] text-slate-950'
+                            ? 'bg-gold-400 text-slate-950'
                             : 'bg-amber-100 dark:bg-amber-950 text-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800'
                         }`}
                       >
@@ -151,7 +151,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
           ))}
           {event.isRecurring && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800">
-              <Repeat className="w-3 h-3 text-[#143c14] dark:text-emerald-400" />
+              <Repeat className="w-3 h-3 text-brand-900 dark:text-emerald-400" />
               <span>
                 {event.sessionIndex && event.totalSessions
                   ? `Sesi ${event.sessionIndex} dari ${event.totalSessions}`
@@ -206,7 +206,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
         </div>
 
         {/* Quick Sync actions */}
-        <div className="mt-4 p-3 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-xl border border-[#143c14]/20 dark:border-emerald-800/60 space-y-2">
+        <div className="mt-4 p-3 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-xl border border-brand-900/20 dark:border-emerald-800/60 space-y-2">
           <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block uppercase tracking-wider">
             Sinkronisasi ke Kalender Pribadi:
           </span>
@@ -215,15 +215,15 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
               href={getGoogleCalendarUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-[#143c14] dark:text-emerald-300 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold px-3 py-1.5 rounded-lg border border-[#143c14]/30 dark:border-emerald-700 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 text-xs text-brand-900 dark:text-emerald-300 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold px-3 py-1.5 rounded-lg border border-brand-900/30 dark:border-emerald-700 transition-all shadow-2xs"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-[#143c14] dark:text-emerald-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-brand-900 dark:text-emerald-400" />
               <span>Buka di Google Calendar</span>
             </a>
 
             <button
               onClick={() => generateICalFile([event], `${event.title.replace(/[^a-zA-Z0-9]/g, '-')}.ics`)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-900 bg-[#ffcc00] hover:bg-[#eab308] font-bold px-3 py-1.5 rounded-lg transition-all shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-900 bg-gold-400 hover:bg-gold-500 font-bold px-3 py-1.5 rounded-lg transition-all shadow-2xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-slate-950" />
               <span>Unduh File .ics Agenda Ini</span>

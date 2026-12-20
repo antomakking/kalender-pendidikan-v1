@@ -167,7 +167,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
   };
 
   return (
-    <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3.5 sm:space-y-4 transition-colors" id="kalender">
+    <section className="scroll-mt-24 space-y-3.5 rounded-3xl border border-slate-200/80 bg-white p-3.5 shadow-sm transition-colors sm:space-y-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900" id="kalender">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         
         {/* View Switcher Tabs (horizontally scrollable on small mobile screens) */}
@@ -187,13 +187,13 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
                 key={tab.id}
                 onClick={() => onChangeView(tab.id)}
                 className={`relative px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive ? 'text-white' : 'text-slate-600 dark:text-slate-300 hover:text-[#143c14] dark:hover:text-emerald-400'
+                  isActive ? 'text-white' : 'text-slate-600 dark:text-slate-300 hover:text-brand-900 dark:hover:text-emerald-400'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeViewTabPill"
-                    className="absolute inset-0 bg-[#143c14] dark:bg-emerald-800 rounded-lg shadow-xs"
+                    className="absolute inset-0 bg-brand-900 dark:bg-emerald-800 rounded-lg shadow-xs"
                     transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                   />
                 )}
@@ -328,7 +328,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
               <button
                 type="button"
                 onClick={onOpenHebMatrix}
-                className="ml-auto px-3 py-1 rounded-lg text-xs font-black text-[#143c14] bg-[#ffcc00] hover:bg-[#eab308] border border-amber-400 shadow-xs transition-all cursor-pointer shrink-0 flex items-center gap-1.5"
+                className="ml-auto px-3 py-1 rounded-lg text-xs font-black text-brand-900 bg-gold-400 hover:bg-gold-500 border border-amber-400 shadow-xs transition-all cursor-pointer shrink-0 flex items-center gap-1.5"
                 title="Lihat Matriks Kurikulum, Alokasi JP & Hari Efektif Belajar per Kelas"
               >
                 <span>📊 Matriks JP & HEB</span>
@@ -350,7 +350,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
               onChange={(e) => onChangeSearchQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Cari agenda, ujian, P5, libur, peserta..."
-              className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#143c14] focus:bg-white dark:focus:bg-slate-900 transition-colors"
+              className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-900 focus:bg-white dark:focus:bg-slate-900 transition-colors"
             />
             {searchQuery && (
               <button
@@ -444,10 +444,10 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
             <button
               type="button"
               onClick={onOpenExportICal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#143c14] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors shrink-0 shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-brand-900 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors shrink-0 shadow-2xs cursor-pointer"
               title="Ekspor ke Google Calendar & berkas iCal (.ics)"
             >
-              <Download className="w-3.5 h-3.5 text-[#143c14] dark:text-emerald-300" />
+              <Download className="w-3.5 h-3.5 text-brand-900 dark:text-emerald-300" />
               <span className="hidden sm:inline">Ekspor .ics</span>
             </button>
           )}
@@ -459,7 +459,7 @@ export const ControlsBar: React.FC<ControlsBarProps> = ({
             onClick={() => onChangeCategoryFilter('all')}
             className={`px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
               categoryFilter === 'all'
-                ? 'bg-[#143c14] dark:bg-emerald-800 text-white shadow-xs'
+                ? 'bg-brand-900 dark:bg-emerald-800 text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >

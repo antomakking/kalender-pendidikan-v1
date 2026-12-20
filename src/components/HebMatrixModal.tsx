@@ -161,15 +161,15 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
         {/* Header Bar */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#143c14] dark:bg-emerald-950 text-[#ffcc00] flex items-center justify-center font-bold shadow-xs">
-              <BookOpen className="w-5 h-5 text-[#ffcc00]" />
+            <div className="w-10 h-10 rounded-xl bg-brand-900 dark:bg-emerald-950 text-gold-400 flex items-center justify-center font-bold shadow-xs">
+              <BookOpen className="w-5 h-5 text-gold-400" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
                   Matriks Distribusi Jam Pelajaran (JP) & HEB
                 </h3>
-                <span className="bg-[#ffcc00] text-[#143c14] text-[10px] font-bold px-2 py-0.5 rounded uppercase">
+                <span className="bg-gold-400 text-brand-900 text-[10px] font-bold px-2 py-0.5 rounded uppercase">
                   TA. {academicYear}
                 </span>
               </div>
@@ -199,7 +199,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
               onClick={() => setSelectedClass('X')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                 selectedClass === 'X'
-                  ? 'bg-[#143c14] dark:bg-emerald-800 text-[#ffcc00] shadow-sm ring-2 ring-[#ffcc00]'
+                  ? 'bg-brand-900 dark:bg-emerald-800 text-gold-400 shadow-sm ring-2 ring-gold-400'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -209,7 +209,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
               onClick={() => setSelectedClass('XI')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                 selectedClass === 'XI'
-                  ? 'bg-[#143c14] dark:bg-emerald-800 text-[#ffcc00] shadow-sm ring-2 ring-[#ffcc00]'
+                  ? 'bg-brand-900 dark:bg-emerald-800 text-gold-400 shadow-sm ring-2 ring-gold-400'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -219,7 +219,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
               onClick={() => setSelectedClass('XII')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                 selectedClass === 'XII'
-                  ? 'bg-[#143c14] dark:bg-emerald-800 text-[#ffcc00] shadow-sm ring-2 ring-[#ffcc00]'
+                  ? 'bg-brand-900 dark:bg-emerald-800 text-gold-400 shadow-sm ring-2 ring-gold-400'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -243,10 +243,10 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
         <div className="flex-1 overflow-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-2xs">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="bg-[#143c14] dark:bg-emerald-950 text-white border-b-2 border-[#ffcc00]">
+              <tr className="bg-brand-900 dark:bg-emerald-950 text-white border-b-2 border-gold-400">
                 <th className="p-2.5 w-10 text-center font-bold">NO</th>
                 <th className="p-2.5 font-extrabold min-w-[220px]">MATA PELAJARAN (KELAS {selectedClass} - {academicYear})</th>
-                <th className="p-2.5 text-center font-extrabold bg-[#0e2a0e] dark:bg-emerald-900 border-r border-emerald-900 dark:border-emerald-800">JP/WKW</th>
+                <th className="p-2.5 text-center font-extrabold bg-brand-950 dark:bg-emerald-900 border-r border-emerald-900 dark:border-emerald-800">JP/WKW</th>
                 
                 {/* Semester 1 Header */}
                 <th className="p-2.5 text-center font-extrabold bg-amber-900/60 border-r border-amber-800">
@@ -258,7 +258,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
                   SMT 2 (JAN - JUN)
                 </th>
 
-                <th className="p-2.5 text-center font-black bg-[#ffcc00] text-[#143c14]">
+                <th className="p-2.5 text-center font-black bg-gold-400 text-brand-900">
                   TOTAL JAM
                 </th>
               </tr>
@@ -294,11 +294,11 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
               ))}
 
               {/* Total Footer Row */}
-              <tr className="bg-[#143c14] dark:bg-emerald-950 text-white font-black text-xs border-t-2 border-[#ffcc00]">
-                <td colSpan={2} className="p-2.5 text-right uppercase tracking-wider text-[#ffcc00]">
+              <tr className="bg-brand-900 dark:bg-emerald-950 text-white font-black text-xs border-t-2 border-gold-400">
+                <td colSpan={2} className="p-2.5 text-right uppercase tracking-wider text-gold-400">
                   JUMLAH TOTAL JAM PELAJARAN (JP)
                 </td>
-                <td className="p-2.5 text-center font-mono text-[#ffcc00] text-sm bg-[#0e2a0e] dark:bg-emerald-900">
+                <td className="p-2.5 text-center font-mono text-gold-400 text-sm bg-brand-950 dark:bg-emerald-900">
                   {totalJpPerWeek} JP
                 </td>
                 <td className="p-2.5 text-center font-mono text-amber-300 text-sm bg-amber-950/80">
@@ -307,7 +307,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
                 <td className="p-2.5 text-center font-mono text-sky-300 text-sm bg-sky-950/80">
                   {totalSmt2Jp} JP
                 </td>
-                <td className="p-2.5 text-center font-mono text-[#143c14] bg-[#ffcc00] text-sm font-black">
+                <td className="p-2.5 text-center font-mono text-brand-900 bg-gold-400 text-sm font-black">
                   {grandTotalJp} JP
                 </td>
               </tr>
@@ -410,7 +410,7 @@ export const HebMatrixModal: React.FC<HebMatrixModalProps> = ({
           <span>Data terintegrasi secara otomatis sesuai SK Kurikulum Operasional Satuan Pendidikan (KOSP) TA. {academicYear}.</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 font-bold text-white bg-[#143c14] dark:bg-emerald-800 hover:bg-[#0b240b] dark:hover:bg-emerald-700 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-1.5 font-bold text-white bg-brand-900 dark:bg-emerald-800 hover:bg-brand-950 dark:hover:bg-emerald-700 rounded-lg transition-colors cursor-pointer"
           >
             Selesai
           </button>

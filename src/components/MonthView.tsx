@@ -38,135 +38,135 @@ export interface EventDisplayStyle {
 export const DISTINCT_EVENT_PALETTES: EventDisplayStyle[] = [
   {
     hexColor: '#ffcc00',
-    bgSolid: 'bg-[#ffcc00] text-slate-950 font-bold hover:bg-[#e6b800]',
+    bgSolid: 'bg-gold-400 text-slate-950 font-bold hover:bg-gold-500',
     textColor: 'text-slate-950',
     ringColor: 'ring-amber-400',
     badgeBg: 'bg-amber-100 text-amber-950 border-amber-300',
     borderColor: 'border-amber-300',
-    accentBar: 'bg-[#ffcc00]',
-    dotColor: 'bg-[#ffcc00]',
+    accentBar: 'bg-gold-400',
+    dotColor: 'bg-gold-400',
   },
   {
     hexColor: '#0284c7',
-    bgSolid: 'bg-[#0284c7] text-white font-bold hover:bg-[#0369a1]',
+    bgSolid: 'bg-sky-600 text-white font-bold hover:bg-sky-700',
     textColor: 'text-white',
     ringColor: 'ring-sky-400',
     badgeBg: 'bg-sky-100 text-sky-900 border-sky-300',
     borderColor: 'border-sky-300',
-    accentBar: 'bg-[#0284c7]',
-    dotColor: 'bg-[#0284c7]',
+    accentBar: 'bg-sky-600',
+    dotColor: 'bg-sky-600',
   },
   {
     hexColor: '#15803d',
-    bgSolid: 'bg-[#15803d] text-white font-bold hover:bg-[#166534]',
+    bgSolid: 'bg-green-700 text-white font-bold hover:bg-green-800',
     textColor: 'text-white',
     ringColor: 'ring-emerald-400',
     badgeBg: 'bg-emerald-100 text-emerald-950 border-emerald-300',
     borderColor: 'border-emerald-300',
-    accentBar: 'bg-[#15803d]',
-    dotColor: 'bg-[#15803d]',
+    accentBar: 'bg-green-700',
+    dotColor: 'bg-green-700',
   },
   {
     hexColor: '#7c3aed',
-    bgSolid: 'bg-[#7c3aed] text-white font-bold hover:bg-[#6d28d9]',
+    bgSolid: 'bg-violet-600 text-white font-bold hover:bg-violet-700',
     textColor: 'text-white',
     ringColor: 'ring-purple-400',
     badgeBg: 'bg-purple-100 text-purple-950 border-purple-300',
     borderColor: 'border-purple-300',
-    accentBar: 'bg-[#7c3aed]',
-    dotColor: 'bg-[#7c3aed]',
+    accentBar: 'bg-violet-600',
+    dotColor: 'bg-violet-600',
   },
   {
     hexColor: '#ea580c',
-    bgSolid: 'bg-[#ea580c] text-white font-bold hover:bg-[#c2410c]',
+    bgSolid: 'bg-orange-600 text-white font-bold hover:bg-orange-700',
     textColor: 'text-white',
     ringColor: 'ring-orange-400',
     badgeBg: 'bg-orange-100 text-orange-950 border-orange-300',
     borderColor: 'border-orange-300',
-    accentBar: 'bg-[#ea580c]',
-    dotColor: 'bg-[#ea580c]',
+    accentBar: 'bg-orange-600',
+    dotColor: 'bg-orange-600',
   },
   {
     hexColor: '#0d9488',
-    bgSolid: 'bg-[#0d9488] text-white font-bold hover:bg-[#0f766e]',
+    bgSolid: 'bg-teal-600 text-white font-bold hover:bg-teal-700',
     textColor: 'text-white',
     ringColor: 'ring-teal-400',
     badgeBg: 'bg-teal-100 text-teal-950 border-teal-300',
     borderColor: 'border-teal-300',
-    accentBar: 'bg-[#0d9488]',
-    dotColor: 'bg-[#0d9488]',
+    accentBar: 'bg-teal-600',
+    dotColor: 'bg-teal-600',
   },
   {
     hexColor: '#db2777',
-    bgSolid: 'bg-[#db2777] text-white font-bold hover:bg-[#be185d]',
+    bgSolid: 'bg-pink-600 text-white font-bold hover:bg-pink-700',
     textColor: 'text-white',
     ringColor: 'ring-pink-400',
     badgeBg: 'bg-pink-100 text-pink-950 border-pink-300',
     borderColor: 'border-pink-300',
-    accentBar: 'bg-[#db2777]',
-    dotColor: 'bg-[#db2777]',
+    accentBar: 'bg-pink-600',
+    dotColor: 'bg-pink-600',
   },
   {
     hexColor: '#4f46e5',
-    bgSolid: 'bg-[#4f46e5] text-white font-bold hover:bg-[#4338ca]',
+    bgSolid: 'bg-indigo-600 text-white font-bold hover:bg-indigo-700',
     textColor: 'text-white',
     ringColor: 'ring-indigo-400',
     badgeBg: 'bg-indigo-100 text-indigo-950 border-indigo-300',
     borderColor: 'border-indigo-300',
-    accentBar: 'bg-[#4f46e5]',
-    dotColor: 'bg-[#4f46e5]',
+    accentBar: 'bg-indigo-600',
+    dotColor: 'bg-indigo-600',
   },
   {
     hexColor: '#b45309',
-    bgSolid: 'bg-[#b45309] text-white font-bold hover:bg-[#92400e]',
+    bgSolid: 'bg-amber-700 text-white font-bold hover:bg-amber-800',
     textColor: 'text-white',
     ringColor: 'ring-amber-600',
     badgeBg: 'bg-amber-100 text-amber-950 border-amber-400',
     borderColor: 'border-amber-400',
-    accentBar: 'bg-[#b45309]',
-    dotColor: 'bg-[#b45309]',
+    accentBar: 'bg-amber-700',
+    dotColor: 'bg-amber-700',
   },
   {
     hexColor: '#0891b2',
-    bgSolid: 'bg-[#0891b2] text-white font-bold hover:bg-[#0e7490]',
+    bgSolid: 'bg-cyan-600 text-white font-bold hover:bg-cyan-700',
     textColor: 'text-white',
     ringColor: 'ring-cyan-400',
     badgeBg: 'bg-cyan-100 text-cyan-950 border-cyan-300',
     borderColor: 'border-cyan-300',
-    accentBar: 'bg-[#0891b2]',
-    dotColor: 'bg-[#0891b2]',
+    accentBar: 'bg-cyan-600',
+    dotColor: 'bg-cyan-600',
   },
   {
     hexColor: '#475569',
-    bgSolid: 'bg-[#475569] text-white font-bold hover:bg-[#334155]',
+    bgSolid: 'bg-slate-600 text-white font-bold hover:bg-slate-700',
     textColor: 'text-white',
     ringColor: 'ring-slate-400',
     badgeBg: 'bg-slate-200 text-slate-900 border-slate-300',
     borderColor: 'border-slate-300',
-    accentBar: 'bg-[#475569]',
-    dotColor: 'bg-[#475569]',
+    accentBar: 'bg-slate-600',
+    dotColor: 'bg-slate-600',
   },
   {
     hexColor: '#65a30d',
-    bgSolid: 'bg-[#65a30d] text-white font-bold hover:bg-[#4d7c0f]',
+    bgSolid: 'bg-lime-600 text-white font-bold hover:bg-lime-700',
     textColor: 'text-white',
     ringColor: 'ring-lime-400',
     badgeBg: 'bg-lime-100 text-lime-950 border-lime-300',
     borderColor: 'border-lime-300',
-    accentBar: 'bg-[#65a30d]',
-    dotColor: 'bg-[#65a30d]',
+    accentBar: 'bg-lime-600',
+    dotColor: 'bg-lime-600',
   },
 ];
 
 export const HOLIDAY_EVENT_STYLE: EventDisplayStyle = {
   hexColor: '#dc2626',
-  bgSolid: 'bg-[#dc2626] text-white font-bold hover:bg-[#b91c1c]',
+  bgSolid: 'bg-red-600 text-white font-bold hover:bg-red-700',
   textColor: 'text-white',
   ringColor: 'ring-rose-400',
   badgeBg: 'bg-rose-100 text-rose-950 border-rose-300',
   borderColor: 'border-rose-300',
-  accentBar: 'bg-[#dc2626]',
-  dotColor: 'bg-[#dc2626]',
+  accentBar: 'bg-red-600',
+  dotColor: 'bg-red-600',
 };
 
 export const getDynamicEventStyle = (
@@ -316,8 +316,8 @@ export const MonthView: React.FC<MonthViewProps> = ({
                 key={dayName}
                 className={`py-1.5 rounded-lg tracking-wider uppercase shadow-2xs font-extrabold min-w-0 truncate ${
                   isAhad
-                    ? 'bg-[#dc2626] text-white ring-1 ring-rose-700'
-                    : 'bg-[#143c14] text-white ring-1 ring-emerald-900'
+                    ? 'bg-red-600 text-white ring-1 ring-rose-700'
+                    : 'bg-brand-900 text-white ring-1 ring-emerald-900'
                 }`}
               >
                 <span>{dayName.toUpperCase()}</span>
@@ -429,7 +429,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                           e.stopPropagation();
                           onSelectDate(dateStr);
                         }}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-[9.5px] font-bold text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-[#143c14] border border-slate-300 dark:border-slate-700 px-1.5 py-0.5 rounded cursor-pointer pointer-events-auto shrink-0 shadow-2xs"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity text-[9.5px] font-bold text-slate-700 dark:text-slate-200 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-brand-900 border border-slate-300 dark:border-slate-700 px-1.5 py-0.5 rounded cursor-pointer pointer-events-auto shrink-0 shadow-2xs"
                         title="Tambah Agenda Baru pada tanggal ini"
                       >
                         + Tambah
@@ -466,7 +466,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                           {formatIndonesianDate(dateStr, { withDayName: true })}
                         </span>
                       </div>
-                      <span className="text-[10px] font-black text-slate-950 px-2 py-0.5 rounded-full shadow-xs bg-[#ffcc00]">
+                      <span className="text-[10px] font-black text-slate-950 px-2 py-0.5 rounded-full shadow-xs bg-gold-400">
                         {dayEvents.length} Agenda Terjadwal
                       </span>
                     </div>
@@ -687,14 +687,14 @@ export const MonthView: React.FC<MonthViewProps> = ({
         {/* Mobile Filter Toggle Header */}
         <div className="flex items-center justify-between gap-2 p-2 bg-slate-100/90 dark:bg-slate-800/90 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
-            <List className="w-4 h-4 text-[#143c14] dark:text-emerald-400" />
+            <List className="w-4 h-4 text-brand-900 dark:text-emerald-400" />
             <span>Daftar Harian Bulan Ini</span>
           </div>
           <button
             onClick={() => setMobileOnlyWithEvents(!mobileOnlyWithEvents)}
             className={`px-2 py-1 text-[11px] font-bold rounded-lg transition-colors cursor-pointer border flex items-center gap-1 ${
               mobileOnlyWithEvents
-                ? 'bg-[#143c14] dark:bg-emerald-800 text-white border-[#143c14] dark:border-emerald-700'
+                ? 'bg-brand-900 dark:bg-emerald-800 text-white border-brand-900 dark:border-emerald-700'
                 : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
@@ -732,7 +732,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shadow-2xs tabular-nums ${
                         isToday
-                          ? 'bg-[#143c14] text-[#ffcc00] ring-1 ring-emerald-700'
+                          ? 'bg-brand-900 text-gold-400 ring-1 ring-emerald-700'
                           : hasHoliday || isSunday
                           ? 'bg-red-600 text-white'
                           : dayEvents.length > 1
@@ -784,7 +784,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => onSelectDate(dateStr)}
-                        className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#143c14] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors"
+                        className="inline-flex items-center gap-1 text-[10.5px] font-bold text-brand-900 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Input</span>

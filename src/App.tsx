@@ -17,6 +17,9 @@ import { UpcomingSidebar } from './components/UpcomingSidebar.tsx';
 import { WeekView } from './components/WeekView.tsx';
 import { YearView } from './components/YearView.tsx';
 import { EmptyState } from './components/EmptyState.tsx';
+import { Footer } from './components/Footer.tsx';
+import { useDarkMode } from './hooks/useDarkMode.ts';
+import { academicStartYear, academicYearOf, isInAcademicYear } from './utils/academicYear.ts';
 import { kegiatanResmi } from './data/kegiatanResmi.ts';
 import { AcademicEvent, CalendarView, ClassFilter, EventCategory, SemesterFilter } from './types.ts';
 import {
@@ -25,6 +28,7 @@ import {
   formatDateToISO,
   getEventClasses,
 } from './utils/calendarUtils.ts';
+
 const TODAY_STR = formatDateToISO(new Date());
 
 const VIEW_ORDER: Record<CalendarView, number> = {
@@ -36,7 +40,7 @@ const VIEW_ORDER: Record<CalendarView, number> = {
 };
 
 export default function App() {
-  // 1. Data kegiatan: selalu sama dengan data resmi di kode (src/data/seedEvents.ts),
+  // Data kegiatan: selalu sama dengan data resmi di kode (src/data/seedEvents.ts),
   // sama persis dengan isi `kaldik-sinkron.json` yang disalin ke SIMPEL IQIS (lihat SINKRON-SIMPEL.md).
   // Perubahan kalender dilakukan lewat kode, bukan dari browser.
   const events = useMemo<AcademicEvent[]>(() => kegiatanResmi(), []);
@@ -54,42 +58,15 @@ export default function App() {
     }
   }, []);
 
-  // Dark Mode State & Effect (Default to light mode when opening for the first time)
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem('smk_it_kalender_theme');
-      if (saved !== null) {
-        return saved === 'dark';
-      }
-      return false;
-    } catch (e) {
-      return false;
-    }
-  });
+  const { isDarkMode, toggleDarkMode } = useDarkMode();
 
-  useEffect(() => {
-    try {
-      if (isDarkMode) {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('smk_it_kalender_theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('smk_it_kalender_theme', 'light');
-      }
-    } catch (e) {
-      console.error('Failed to update theme mode', e);
-    }
-  }, [isDarkMode]);
-
-  // 2. View & Navigation State (Default to Current Running Period & Year View)
+  // View & Navigation State (Default to Current Running Period & Year View)
   const [currentView, setCurrentView] = useState<CalendarView>('year');
   const [viewDirection, setViewDirection] = useState<number>(1);
   const [academicYear, setAcademicYear] = useState<string>(() => {
-    const now = new Date();
-    const curY = now.getFullYear();
-    const curM = now.getMonth();
-    const computed = curM >= 6 ? `${curY}/${curY + 1}` : `${curY - 1}/${curY}`;
-    return computed === '2025/2026' ? '2026/2027' : computed;
+    // Data kalender dimulai TA 2026/2027, jadi sisa TA 2025/2026 langsung menampilkan TA berikutnya.
+    const current = academicYearOf(new Date());
+    return current === '2025/2026' ? '2026/2027' : current;
   });
   const [currentYear, setCurrentYear] = useState<number>(() => new Date().getFullYear());
   const [currentMonth, setCurrentMonth] = useState<number>(() => new Date().getMonth());
@@ -98,14 +75,14 @@ export default function App() {
   const [categoryFilter, setCategoryFilter] = useState<EventCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // 3. Modals State
+  // Modals State
   const [selectedEvent, setSelectedEvent] = useState<AcademicEvent | null>(null);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState<boolean>(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
   const [isHebMatrixOpen, setIsHebMatrixOpen] = useState<boolean>(false);
   const [isNotificationModalOpen, setIsNotificationModalOpen] = useState<boolean>(false);
 
-  // 4. Browser H-1 Event Notification System Hook
+  // Browser H-1 Event Notification System Hook
   const {
     permission: notificationPermission,
     requestPermission,
@@ -117,21 +94,13 @@ export default function App() {
     onSelectEvent: (evt) => setSelectedEvent(evt),
   });
 
-  // 6. Filtering Logic (Dynamically filtered by Academic Year, Semester, Class, and Category)
+  // Filtering Logic (Dynamically filtered by Academic Year, Semester, Class, and Category)
   const filteredEvents = useMemo(() => {
-    const [startYearStr, endYearStr] = academicYear.split('/');
-    const startYear = parseInt(startYearStr, 10) || 2025;
-    const endYear = parseInt(endYearStr, 10) || startYear + 1;
-    const academicStartISO = `${startYear}-07-01`;
-    const academicEndISO = `${endYear}-06-30`;
+    const query = searchQuery.trim().toLowerCase();
 
     return deduplicateEvents(
       events.filter((evt) => {
-        // Academic Year Filter
-        const matchYear = evt.academicYear
-          ? evt.academicYear === academicYear
-          : evt.startDate >= academicStartISO && evt.startDate <= academicEndISO;
-        if (!matchYear) return false;
+        if (!isInAcademicYear(evt, academicYear)) return false;
 
         // Semester filter
         if (semester !== 'all' && evt.semester !== semester) return false;
@@ -150,13 +119,9 @@ export default function App() {
         }
 
         // Search Query
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
-          const matchTitle = (evt.title || '').toLowerCase().includes(q);
-          const matchDesc = (evt.description || '').toLowerCase().includes(q);
-          const matchLoc = (evt.location || '').toLowerCase().includes(q);
-          const matchAud = (evt.audience || '').toLowerCase().includes(q);
-          if (!matchTitle && !matchDesc && !matchLoc && !matchAud) return false;
+        if (query) {
+          const haystack = [evt.title, evt.description, evt.location, evt.audience];
+          if (!haystack.some((text) => (text || '').toLowerCase().includes(query))) return false;
         }
 
         return true;
@@ -166,21 +131,12 @@ export default function App() {
 
   // Event counts for category & class buttons (strictly scoped to selected academic year)
   const eventsCountByCategory = useMemo(() => {
-    const [startYearStr, endYearStr] = academicYear.split('/');
-    const startYear = parseInt(startYearStr, 10) || 2025;
-    const endYear = parseInt(endYearStr, 10) || startYear + 1;
-    const academicStartISO = `${startYear}-07-01`;
-    const academicEndISO = `${endYear}-06-30`;
-
-    const baseList = events.filter((e) => {
-      const matchYear = e.academicYear
-        ? e.academicYear === academicYear
-        : e.startDate >= academicStartISO && e.startDate <= academicEndISO;
-      
-      const matchSemester = semester === 'all' || e.semester === semester;
-      const matchClass = classFilter === 'all' || getEventClasses(e).includes(classFilter);
-      return matchYear && matchSemester && matchClass;
-    });
+    const baseList = events.filter(
+      (e) =>
+        isInAcademicYear(e, academicYear) &&
+        (semester === 'all' || e.semester === semester) &&
+        (classFilter === 'all' || getEventClasses(e).includes(classFilter)),
+    );
 
     return {
       all: baseList.length,
@@ -195,18 +151,9 @@ export default function App() {
   }, [events, academicYear, semester, classFilter]);
 
   const eventsCountByClass = useMemo(() => {
-    const [startYearStr, endYearStr] = academicYear.split('/');
-    const startYear = parseInt(startYearStr, 10) || 2025;
-    const endYear = parseInt(endYearStr, 10) || startYear + 1;
-    const academicStartISO = `${startYear}-07-01`;
-    const academicEndISO = `${endYear}-06-30`;
-
-    const baseList = events.filter((e) => {
-      const matchYear = e.academicYear
-        ? e.academicYear === academicYear
-        : e.startDate >= academicStartISO && e.startDate <= academicEndISO;
-      return matchYear && (semester === 'all' || e.semester === semester);
-    });
+    const baseList = events.filter(
+      (e) => isInAcademicYear(e, academicYear) && (semester === 'all' || e.semester === semester),
+    );
 
     return {
       all: baseList.length,
@@ -216,7 +163,7 @@ export default function App() {
     };
   }, [events, academicYear, semester]);
 
-  // 7. Navigation Handlers
+  // Navigation Handlers
   const handleNavigateMonth = (delta: number) => {
     setViewDirection(delta >= 0 ? 1 : -1);
     if (currentView === 'month' || currentView === 'week') {
@@ -232,39 +179,27 @@ export default function App() {
       setCurrentMonth(nextMonth);
       setCurrentYear(nextYear);
     } else if (currentView === 'year') {
-      const [startYearStr] = academicYear.split('/');
-      const currentStart = parseInt(startYearStr, 10) || 2025;
-      const targetStart = currentStart + delta;
+      const targetStart = academicStartYear(academicYear) + delta;
       handleChangeAcademicYear(`${targetStart}/${targetStart + 1}`);
     }
   };
 
   const handleGoToToday = () => {
     const now = new Date();
-    const curY = now.getFullYear();
-    const curM = now.getMonth();
-    setCurrentYear(curY);
-    setCurrentMonth(curM);
-    const targetTA = curM >= 6 ? `${curY}/${curY + 1}` : `${curY - 1}/${curY}`;
-    setAcademicYear(targetTA);
+    setCurrentYear(now.getFullYear());
+    setCurrentMonth(now.getMonth());
+    setAcademicYear(academicYearOf(now));
   };
 
   const handleChangeAcademicYear = (newYear: string) => {
     setAcademicYear(newYear);
-    const startYear = parseInt(newYear.split('/')[0], 10);
-    if (!isNaN(startYear)) {
-      const now = new Date();
-      const nowYear = now.getFullYear();
-      const nowMonth = now.getMonth();
-      const nowTA = nowMonth >= 6 ? `${nowYear}/${nowYear + 1}` : `${nowYear - 1}/${nowYear}`;
-
-      if (newYear === nowTA) {
-        setCurrentYear(nowYear);
-        setCurrentMonth(nowMonth);
-      } else {
-        setCurrentYear(startYear);
-        setCurrentMonth(6); // Juli (Bulan Awal Semester Gasal)
-      }
+    const now = new Date();
+    if (newYear === academicYearOf(now)) {
+      setCurrentYear(now.getFullYear());
+      setCurrentMonth(now.getMonth());
+    } else {
+      setCurrentYear(academicStartYear(newYear));
+      setCurrentMonth(6); // Juli, awal semester ganjil
     }
   };
 
@@ -279,19 +214,23 @@ export default function App() {
   const handleJumpToMonth = (year: number, month: number) => {
     setCurrentYear(year);
     setCurrentMonth(month);
-    const prevIdx = VIEW_ORDER[currentView] ?? 0;
-    const newIdx = VIEW_ORDER.month;
-    setViewDirection(newIdx >= prevIdx ? 1 : -1);
-    setCurrentView('month');
+    handleViewChange('month');
+  };
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setCategoryFilter('all');
+    setSemester('all');
+    setClassFilter('all');
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-emerald-200 selection:text-emerald-900 transition-colors duration-200">
+    <div className="flex min-h-screen flex-col bg-page-glow transition-colors duration-200">
       {/* Header */}
       <Header
         academicYear={academicYear}
         isDarkMode={isDarkMode}
-        onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+        onToggleDarkMode={toggleDarkMode}
         onOpenPrint={() => setIsPrintModalOpen(true)}
         onExportICal={() => setIsExportModalOpen(true)}
         onOpenNotificationModal={() => setIsNotificationModalOpen(true)}
@@ -299,7 +238,7 @@ export default function App() {
       />
 
       {/* Main Workspace */}
-      <main className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-3.5 sm:py-6 flex-1 w-full space-y-4 sm:space-y-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-4 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Quick Stats & Institutional Hero */}
         <StatsBanner
           events={events}
@@ -348,7 +287,7 @@ export default function App() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
             {/* Main Calendar View Area */}
-            <section className="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden transition-colors">
+            <section className="lg:col-span-3 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
               {filteredEvents.length === 0 ? (
                 <div className="p-6 sm:p-12">
                   <EmptyState
@@ -359,12 +298,7 @@ export default function App() {
                         ? CATEGORIES_CONFIG[categoryFilter]?.label
                         : undefined
                     }
-                    onResetFilters={() => {
-                      setSearchQuery('');
-                      setCategoryFilter('all');
-                      setSemester('all');
-                      setClassFilter('all');
-                    }}
+                    onResetFilters={resetFilters}
                   />
                 </div>
               ) : (
@@ -437,11 +371,7 @@ export default function App() {
                           events={filteredEvents}
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
-                          onResetFilters={() => {
-                            setSearchQuery('');
-                            setCategoryFilter('all');
-                            setSemester('all');
-                          }}
+                          onResetFilters={resetFilters}
                           onSelectEvent={(evt) => setSelectedEvent(evt)}
                         />
                       )}
@@ -463,22 +393,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-xs text-slate-500 dark:text-slate-400 mt-12 no-print transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <div>
-            <p className="font-semibold text-slate-800 dark:text-slate-200">
-              © 2026 SMK IT Ibnul Qayyim Makassar · Yayasan Pendidikan Islam Ibnul Qayyim Sudiang Makassar
-            </p>
-            <p className="text-slate-400 dark:text-slate-500 mt-0.5">
-              NPSN: 70031494 · Konsentrasi Keahlian: Rekayasa Perangkat Lunak (RPL) & Bisnis Digital (BD)
-            </p>
-          </div>
-          <p className="text-slate-400 dark:text-slate-500 text-[11px]">
-            Jl. Goa Ria Taman Bunga 2, Laikang, Kec. Biringkanaya, Kota Makassar, Sulawesi Selatan 90242 · Telp: 0811 4411 432
-          </p>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Modals */}
       <EventDetailModal
@@ -524,5 +439,3 @@ export default function App() {
     </div>
   );
 }
-
-

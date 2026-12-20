@@ -16,7 +16,7 @@ export const PWAInstallButton: React.FC = () => {
     return (
       <button
         onClick={install}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-950 bg-[#ffcc00] hover:bg-[#eab308] rounded-lg transition-colors shadow-2xs whitespace-nowrap cursor-pointer animate-pulse"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-950 bg-gold-400 hover:bg-gold-500 rounded-lg transition-colors shadow-2xs whitespace-nowrap cursor-pointer animate-pulse"
         title="Instal aplikasi Kalender ke layar utama HP / Desktop"
       >
         <Smartphone className="w-4 h-4 text-slate-950" />
@@ -34,13 +34,13 @@ export const PWAInstallButton: React.FC = () => {
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 rounded-lg transition-colors border border-white/20 whitespace-nowrap cursor-pointer shadow-2xs"
           title="Instal aplikasi di iPhone / iPad"
         >
-          <Smartphone className="w-4 h-4 text-[#ffcc00]" />
+          <Smartphone className="w-4 h-4 text-gold-400" />
           <span>Instal di iOS</span>
         </button>
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border-2 border-[#143c14]/20 relative animate-in fade-in zoom-in-95">
+            <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl border-2 border-brand-900/20 relative animate-in fade-in zoom-in-95">
               <button
                 onClick={() => setShowIOSGuide(false)}
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
@@ -49,7 +49,7 @@ export const PWAInstallButton: React.FC = () => {
               </button>
               
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#143c14] text-[#ffcc00] flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-brand-900 text-gold-400 flex items-center justify-center font-bold">
                   <Smartphone className="w-6 h-6" />
                 </div>
                 <div>
@@ -60,22 +60,22 @@ export const PWAInstallButton: React.FC = () => {
 
               <div className="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <div className="flex items-start gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#143c14] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                  <span className="w-5 h-5 rounded-full bg-brand-900 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">1</span>
                   <span>Buka website ini di browser <strong>Safari</strong>.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#143c14] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                  <span className="w-5 h-5 rounded-full bg-brand-900 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">2</span>
                   <span>Tekan tombol <strong>Bagikan / Share (ikon kotak tanda panah ke atas)</strong> di bilah menu bawah Safari.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#143c14] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                  <span className="w-5 h-5 rounded-full bg-brand-900 text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">3</span>
                   <span>Gulir ke bawah dan pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</span>
                 </div>
               </div>
 
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-5 w-full rounded-xl bg-[#143c14] py-2.5 text-xs font-bold text-white hover:bg-[#0b240b] transition-colors"
+                className="mt-5 w-full rounded-xl bg-brand-900 py-2.5 text-xs font-bold text-white hover:bg-brand-950 transition-colors"
               >
                 Mengerti
               </button>
