@@ -77,6 +77,11 @@ export default function App() {
 
   // Modals State
   const [selectedEvent, setSelectedEvent] = useState<AcademicEvent | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const selectEvent = (evt: AcademicEvent, date?: string) => {
+    setSelectedEvent(evt);
+    setSelectedDate(date ?? null);
+  };
   const [isPrintModalOpen, setIsPrintModalOpen] = useState<boolean>(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
   const [isHebMatrixOpen, setIsHebMatrixOpen] = useState<boolean>(false);
@@ -91,7 +96,7 @@ export default function App() {
   } = useEventNotifications({
     events,
     todayStr: TODAY_STR,
-    onSelectEvent: (evt) => setSelectedEvent(evt),
+    onSelectEvent: (evt) => selectEvent(evt),
   });
 
   // Filtering Logic (Dynamically filtered by Academic Year, Semester, Class, and Category)
@@ -280,7 +285,7 @@ export default function App() {
             academicYear={academicYear}
             semester={semester}
             classFilter={classFilter}
-            onSelectEvent={(evt) => setSelectedEvent(evt)}
+            onSelectEvent={selectEvent}
             onChangeSemester={(sem) => setSemester(sem)}
             onChangeClassFilter={(cls) => setClassFilter(cls)}
           />
@@ -341,7 +346,7 @@ export default function App() {
                           events={filteredEvents}
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
-                          onSelectEvent={(evt) => setSelectedEvent(evt)}
+                          onSelectEvent={selectEvent}
                         />
                       )}
 
@@ -351,7 +356,7 @@ export default function App() {
                           events={filteredEvents}
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
-                          onSelectEvent={(evt) => setSelectedEvent(evt)}
+                          onSelectEvent={selectEvent}
                           onJumpToMonth={handleJumpToMonth}
                         />
                       )}
@@ -362,7 +367,7 @@ export default function App() {
                           events={filteredEvents}
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
-                          onSelectEvent={(evt) => setSelectedEvent(evt)}
+                          onSelectEvent={selectEvent}
                         />
                       )}
 
@@ -372,7 +377,7 @@ export default function App() {
                           todayStr={TODAY_STR}
                           searchQuery={searchQuery}
                           onResetFilters={resetFilters}
-                          onSelectEvent={(evt) => setSelectedEvent(evt)}
+                          onSelectEvent={selectEvent}
                         />
                       )}
                     </motion.div>
@@ -387,7 +392,7 @@ export default function App() {
               todayStr={TODAY_STR}
               academicYear={academicYear}
               semester={semester}
-              onSelectEvent={(evt) => setSelectedEvent(evt)}
+              onSelectEvent={selectEvent}
             />
           </div>
         )}
@@ -399,6 +404,7 @@ export default function App() {
       <EventDetailModal
         event={selectedEvent}
         events={events}
+        date={selectedDate}
         onClose={() => setSelectedEvent(null)}
         onSelectEvent={(evt) => setSelectedEvent(evt)}
       />
@@ -430,7 +436,7 @@ export default function App() {
         onRequestPermission={requestPermission}
         onSendTestNotification={sendTestNotification}
         tomorrowEvents={tomorrowEvents}
-        onSelectEvent={(evt) => setSelectedEvent(evt)}
+        onSelectEvent={selectEvent}
       />
 
       {/* Offline Connectivity Status Indicator */}

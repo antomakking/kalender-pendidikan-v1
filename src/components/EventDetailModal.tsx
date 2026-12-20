@@ -23,6 +23,8 @@ import {
 interface EventDetailModalProps {
   event: AcademicEvent | null;
   events?: AcademicEvent[];
+  /** Tanggal yang diklik di kalender. Tanpa ini dipakai tanggal mulai agenda. */
+  date?: string | null;
   onClose: () => void;
   onSelectEvent?: (event: AcademicEvent) => void;
 }
@@ -30,6 +32,7 @@ interface EventDetailModalProps {
 export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   event,
   events = [],
+  date,
   onClose,
   onSelectEvent,
 }) => {
@@ -63,7 +66,8 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${sDate}/${eDate}&details=${details}&location=${loc}`;
   };
 
-  const sameDateEvents = events ? getEventsForDate(events, event.startDate) : [];
+  const focusDate = date && date >= event.startDate && date <= event.endDate ? date : event.startDate;
+  const sameDateEvents = getEventsForDate(events, focusDate);
 
   return (
     <div
@@ -83,13 +87,21 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
+        {/* Tanggal yang diklik, untuk agenda beberapa hari */}
+        {date && sameDateEvents.length <= 1 && event.startDate !== event.endDate && (
+          <div className="mb-3 mr-8 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+            {formatIndonesianDate(focusDate, { withDayName: true })}
+          </div>
+        )}
+
         {/* Multi-Agenda Switcher on Same Date */}
         {sameDateEvents.length > 1 && (
           <div className="mb-4 pr-8 p-3 bg-slate-100/90 dark:bg-slate-800/90 rounded-xl border border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>{sameDateEvents.length} Agenda pada Tanggal Ini ({formatIndonesianDate(event.startDate)})</span>
+                <span>{sameDateEvents.length} Agenda pada Tanggal Ini ({formatIndonesianDate(focusDate)})</span>
               </span>
             </div>
 
