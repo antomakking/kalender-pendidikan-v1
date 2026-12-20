@@ -18,7 +18,8 @@ interface YearViewProps {
   events: AcademicEvent[];
   todayStr: string;
   searchQuery?: string;
-  onSelectEvent: (event: AcademicEvent) => void;
+  /** `date` = tanggal yang diklik, agar rincian menampilkan agenda tanggal itu. */
+  onSelectEvent: (event: AcademicEvent, date?: string) => void;
   onSelectDate?: (dateStr: string, category?: EventCategory) => void;
   onJumpToMonth: (year: number, month: number) => void;
 }
@@ -282,7 +283,7 @@ export const YearView: React.FC<YearViewProps> = ({
                         key={dateStr}
                         onClick={() => {
                           if (primaryEvent) {
-                            onSelectEvent(primaryEvent);
+                            onSelectEvent(primaryEvent, dateStr);
                           } else if (onSelectDate) {
                             onSelectDate(dateStr);
                           }
@@ -332,7 +333,7 @@ export const YearView: React.FC<YearViewProps> = ({
                                     key={evt.id}
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      onSelectEvent(evt);
+                                      onSelectEvent(evt, dateStr);
                                     }}
                                     className="p-2 rounded-lg bg-slate-800/90 hover:bg-slate-800 text-[10px] space-y-1 border border-slate-700/70 hover:border-emerald-500/80 transition-all cursor-pointer"
                                   >

@@ -15,7 +15,8 @@ interface WeekViewProps {
   events: AcademicEvent[];
   todayStr: string;
   searchQuery?: string;
-  onSelectEvent: (event: AcademicEvent) => void;
+  /** `date` = tanggal yang diklik, agar rincian menampilkan agenda tanggal itu. */
+  onSelectEvent: (event: AcademicEvent, date?: string) => void;
   onSelectDate?: (dateStr: string, category?: EventCategory) => void;
   onRescheduleEvent?: (eventId: string, newStartDate: string) => void;
 }
@@ -257,7 +258,7 @@ export const WeekView: React.FC<WeekViewProps> = ({
                         draggable={Boolean(onRescheduleEvent)}
                         onDragStart={onRescheduleEvent ? (e) => handleDragStart(e, evt) : undefined}
                         onDragEnd={onRescheduleEvent ? handleDragEnd : undefined}
-                        onClick={() => onSelectEvent(evt)}
+                        onClick={() => onSelectEvent(evt, dateStr)}
                         title={
                           onRescheduleEvent
                             ? 'Tahan & geser untuk menjadwalkan ulang ke tanggal lain'

@@ -216,7 +216,8 @@ interface MonthViewProps {
   events: AcademicEvent[];
   todayStr: string;
   searchQuery?: string;
-  onSelectEvent: (event: AcademicEvent) => void;
+  /** `date` = tanggal yang diklik, agar rincian menampilkan agenda tanggal itu. */
+  onSelectEvent: (event: AcademicEvent, date?: string) => void;
   onSelectDate?: (dateStr: string, category?: EventCategory) => void;
   onRescheduleEvent?: (eventId: string, newStartDate: string) => void;
 }
@@ -350,7 +351,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                 onDrop={onRescheduleEvent ? (e) => handleDrop(e, dateStr) : undefined}
                 onClick={() => {
                   if (dayEvents.length > 0) {
-                    onSelectEvent(dayEvents[0]);
+                    onSelectEvent(dayEvents[0], dateStr);
                   } else if (onSelectDate) {
                     onSelectDate(dateStr);
                   }
@@ -487,7 +488,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                             key={event.id}
                             onClick={(e) => {
                               e.stopPropagation();
-                              onSelectEvent(event);
+                              onSelectEvent(event, dateStr);
                             }}
                             className="group/item flex flex-col gap-1 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-emerald-500/80 transition-all cursor-pointer relative overflow-hidden shadow-xs"
                           >
@@ -585,7 +586,7 @@ export const MonthView: React.FC<MonthViewProps> = ({
                         onDragEnd={onRescheduleEvent ? handleDragEnd : undefined}
                         onClick={(e) => {
                           e.stopPropagation();
-                          onSelectEvent(event);
+                          onSelectEvent(event, dateStr);
                         }}
                         title={`${event.title}\nKelas: ${classLabel}\nKategori: ${cat.label}\nWaktu: ${timeRangeStr}\nPeserta: ${event.audience}\nLokasi: ${event.location}`}
                         className={`w-full min-w-0 max-w-full text-left text-[11px] leading-tight px-2 py-1 font-semibold truncate whitespace-nowrap text-ellipsis transition-all flex items-center gap-1.5 shadow-xs cursor-pointer select-none group/pill relative ${
