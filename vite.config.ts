@@ -2,9 +2,30 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
-import { VitePWA } from 'vite-plugin-pwa';
+import { VitePWA, type VitePWAOptions } from 'vite-plugin-pwa';
 import { kegiatanResmi } from './src/data/kegiatanResmi.ts';
 import { bangunDataSinkron } from './src/sync/kaldikSinkron.ts';
+
+const BRAND_COLOR = '#0f3d1e';
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const ONE_YEAR = 60 * 60 * 24 * 365;
+
+type RuntimeCaching = NonNullable<NonNullable<VitePWAOptions['workbox']>['runtimeCaching']>[number];
+type UrlMatcher = Extract<RuntimeCaching['urlPattern'], (...args: never[]) => unknown>;
+
+/** Cache "stale-while-revalidate": tampil instan dari cache, diperbarui diam-diam di latar. */
+const swrCache = (cacheName: string, urlPattern: UrlMatcher, maxEntries: number, maxAgeSeconds: number): RuntimeCaching => ({
+  urlPattern,
+  handler: 'StaleWhileRevalidate',
+  options: { cacheName, expiration: { maxEntries, maxAgeSeconds }, cacheableResponse: { statuses: [0, 200] } },
+});
+
+/** Font Google jarang berubah, jadi cukup diambil sekali lalu disimpan setahun. */
+const fontCache = (cacheName: string, urlPattern: RegExp): RuntimeCaching => ({
+  urlPattern,
+  handler: 'CacheFirst',
+  options: { cacheName, expiration: { maxEntries: 10, maxAgeSeconds: ONE_YEAR }, cacheableResponse: { statuses: [0, 200] } },
+});
 
 /**
  * JANGAN DIHAPUS — sinkron ke SIMPEL IQIS (lihat SINKRON-SIMPEL.md).
@@ -27,7 +48,7 @@ const kaldikSinkronPlugin = (): Plugin => ({
   },
 });
 
-// Plugin to ensure server.ws and environments safely handle send calls when HMR is disabled in AI Studio
+/** Pratinjau Google AI Studio mematikan HMR; plugin ini mencegah galat `send` saat soket HMR tidak ada. */
 const safeWsPlugin = (): Plugin => ({
   name: 'safe-ws-plugin',
   configureServer(server) {
@@ -71,31 +92,25 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'manifest.json', 'favicon.ico'],
+        injectRegister: 'auto',
+        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'logo-smkit.png'],
         manifest: {
           id: '/',
-          name: 'Kalender Akademik SMK IT Ibnul Qayyim',
-          short_name: 'KaldikSMKIT',
-          description: 'Sistem Informasi Kalender Akademik Resmi SMK IT Ibnul Qayyim Makassar Tahun Pelajaran 2026/2027',
+          name: 'Kalender Pendidikan SMK IT Ibnul Qayyim',
+          short_name: 'Kaldik SMKIT',
+          description: 'Kalender Pendidikan resmi SMK Islam Terpadu Ibnul Qayyim Makassar',
+          lang: 'id',
           start_url: './',
           scope: './',
           display: 'standalone',
           orientation: 'portrait',
-          theme_color: '#143c14',
-          background_color: '#143c14',
+          theme_color: BRAND_COLOR,
+          background_color: BRAND_COLOR,
+          categories: ['education', 'productivity'],
           icons: [
-            {
-              src: './icon.svg',
-              sizes: '192x192 512x512',
-              type: 'image/svg+xml',
-              purpose: 'any',
-            },
-            {
-              src: './icon.svg',
-              sizes: '512x512',
-              type: 'image/svg+xml',
-              purpose: 'maskable',
-            },
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
         workbox: {
@@ -104,87 +119,19 @@ export default defineConfig(() => {
           clientsClaim: true,
           skipWaiting: true,
           runtimeCaching: [
-            {
-              // Navigation / App Document Shell (StaleWhileRevalidate for instant offline recovery)
-              urlPattern: ({ request }) => request.mode === 'navigate',
-              handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: 'app-pages-cache',
-                expiration: {
-                  maxEntries: 50,
-                  maxAgeSeconds: 60 * 60 * 24 * 30, // 30 hari
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              // Scripts, Styles & Manifest (StaleWhileRevalidate for synchronization)
-              urlPattern: ({ request }) =>
-                request.destination === 'script' ||
-                request.destination === 'style' ||
-                request.destination === 'manifest',
-              handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: 'app-static-resources-cache',
-                expiration: {
-                  maxEntries: 60,
-                  maxAgeSeconds: 60 * 60 * 24 * 30, // 30 hari
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              // Image assets & icons
-              urlPattern: ({ request }) => request.destination === 'image',
-              handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: 'app-images-cache',
-                expiration: {
-                  maxEntries: 60,
-                  maxAgeSeconds: 60 * 60 * 24 * 60, // 60 hari
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'google-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'gstatic-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
+            swrCache('app-pages-cache', ({ request }) => request.mode === 'navigate', 50, THIRTY_DAYS),
+            swrCache(
+              'app-static-resources-cache',
+              ({ request }) => ['script', 'style', 'manifest'].includes(request.destination),
+              60,
+              THIRTY_DAYS,
+            ),
+            swrCache('app-images-cache', ({ request }) => request.destination === 'image', 60, THIRTY_DAYS * 2),
+            fontCache('google-fonts-cache', /^https:\/\/fonts\.googleapis\.com\/.*/i),
+            fontCache('gstatic-fonts-cache', /^https:\/\/fonts\.gstatic\.com\/.*/i),
           ],
         },
-        devOptions: {
-          enabled: false,
-        },
+        devOptions: { enabled: false },
       }),
     ],
     resolve: {

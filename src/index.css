@@ -2,6 +2,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Warna identitas SMK IT Ibnul Qayyim: hijau tua + emas. Pakai lewat kelas `brand-*` dan `gold-*`. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand-50: #effaf2;
+  --color-brand-100: #d8f3df;
+  --color-brand-200: #b3e6c3;
+  --color-brand-300: #80d29e;
+  --color-brand-400: #4cb776;
+  --color-brand-500: #2a9a58;
+  --color-brand-600: #1c7c45;
+  --color-brand-700: #176239;
+  --color-brand-800: #144e2f;
+  --color-brand-900: #0f3d1e;
+  --color-brand-950: #07220f;
+
+  --color-gold-200: #fff0a8;
+  --color-gold-300: #ffe066;
+  --color-gold-400: #ffcc00;
+  --color-gold-500: #e6b400;
+  --color-gold-600: #b88a00;
+}
+
 @layer base {
   html,
   body,
@@ -13,18 +37,43 @@
     padding: 0;
   }
 
+  body {
+    @apply bg-slate-50 text-slate-900 selection:bg-brand-200 selection:text-brand-950;
+  }
+
   html.dark {
     color-scheme: dark;
     background-color: #020617;
   }
 
-  body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  html.dark body {
+    @apply bg-slate-950 text-slate-100;
   }
+}
 
-  /* Tabular numbers for dates and stats */
+@layer utilities {
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Pola bintang delapan (seperti bentuk logo sekolah) untuk latar hero & header. */
+  .bg-star-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 10l5.6 8.4L47.6 16.4l-2 10L54 32l-8.4 5.6 2 10-10-2L32 54l-5.6-8.4-10 2 2-10L10 32l8.4-5.6-2-10 10 2z' fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  /* Latar halaman: gradasi lembut hijau-emas di bagian atas. */
+  .bg-page-glow {
+    background-image:
+      radial-gradient(60rem 28rem at 10% -10%, rgb(42 154 88 / 0.10), transparent 60%),
+      radial-gradient(50rem 24rem at 100% 0%, rgb(255 204 0 / 0.10), transparent 60%);
   }
 }
 

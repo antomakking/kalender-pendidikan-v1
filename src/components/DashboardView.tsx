@@ -150,15 +150,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* 1. Header Banner & Quick Controls */}
-      <div className="bg-gradient-to-r from-[#143c14] via-[#1b4d1b] to-emerald-900 dark:from-slate-900 dark:to-slate-800 text-white rounded-2xl p-5 sm:p-7 shadow-lg border border-emerald-600/30 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-900 dark:from-slate-900 dark:to-slate-800 text-white rounded-2xl p-5 sm:p-7 shadow-lg border border-emerald-600/30 relative overflow-hidden">
         {/* Decorative Background Accents */}
-        <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-[#ffcc00]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-gold-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute right-1/3 -top-10 w-40 h-40 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#ffcc00] text-[#143c14] text-xs font-black uppercase tracking-wider shadow-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gold-400 text-brand-900 text-xs font-black uppercase tracking-wider shadow-xs">
                 <Sparkles className="w-3.5 h-3.5" /> Analytics Dashboard
               </span>
               <span className="text-xs text-emerald-200 font-semibold">
@@ -181,7 +181,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <select
                   value={semester}
                   onChange={(e) => onChangeSemester(e.target.value as SemesterFilter)}
-                  className="bg-emerald-950/80 dark:bg-slate-900 text-white text-xs font-bold rounded-lg px-2.5 py-1 border border-emerald-500/40 focus:outline-none focus:ring-2 focus:ring-[#ffcc00]"
+                  className="bg-emerald-950/80 dark:bg-slate-900 text-white text-xs font-bold rounded-lg px-2.5 py-1 border border-emerald-500/40 focus:outline-none focus:ring-2 focus:ring-gold-400"
                 >
                   <option value="all">Semua Smt</option>
                   <option value="ganjil">Ganjil (Jul - Des)</option>
@@ -196,7 +196,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <select
                   value={classFilter}
                   onChange={(e) => onChangeClassFilter(e.target.value as ClassFilter)}
-                  className="bg-emerald-950/80 dark:bg-slate-900 text-white text-xs font-bold rounded-lg px-2.5 py-1 border border-emerald-500/40 focus:outline-none focus:ring-2 focus:ring-[#ffcc00]"
+                  className="bg-emerald-950/80 dark:bg-slate-900 text-white text-xs font-bold rounded-lg px-2.5 py-1 border border-emerald-500/40 focus:outline-none focus:ring-2 focus:ring-gold-400"
                 >
                   <option value="all">Semua Kelas</option>
                   <option value="X">Kelas X</option>
@@ -290,7 +290,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <Milestone className="w-5 h-5 text-[#143c14] dark:text-emerald-400" />
+              <Milestone className="w-5 h-5 text-brand-900 dark:text-emerald-400" />
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
                 Event Timeline · Alur Kronologis & Jarak Antar Ujian
               </h3>
@@ -314,7 +314,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setTimelineCategory(cat.id)}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   timelineCategory === cat.id
-                    ? 'bg-[#143c14] text-white shadow-2xs'
+                    ? 'bg-brand-900 text-white shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -343,7 +343,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shadow-xs transition-transform group-hover:scale-125 ${
                             isAssessment
                               ? 'bg-red-500 border-white ring-4 ring-red-100 dark:ring-red-950'
-                              : 'bg-[#143c14] dark:bg-emerald-500 border-white ring-2 ring-slate-100 dark:ring-slate-800'
+                              : 'bg-brand-900 dark:bg-emerald-500 border-white ring-2 ring-slate-100 dark:ring-slate-800'
                           }`}
                         >
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
@@ -436,7 +436,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-[#143c14] dark:text-emerald-400" />
+                <BarChart3 className="w-5 h-5 text-brand-900 dark:text-emerald-400" />
                 <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
                   Grafik Batang Beban Kerja Per Bulan
                 </h3>
@@ -452,7 +452,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setMetricMode('agendas')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
                   metricMode === 'agendas'
-                    ? 'bg-[#143c14] text-white shadow-2xs'
+                    ? 'bg-brand-900 text-white shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -462,7 +462,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setMetricMode('kbm')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
                   metricMode === 'kbm'
-                    ? 'bg-[#143c14] text-white shadow-2xs'
+                    ? 'bg-brand-900 text-white shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -472,7 +472,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setMetricMode('hours')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
                   metricMode === 'hours'
-                    ? 'bg-[#143c14] text-white shadow-2xs'
+                    ? 'bg-brand-900 text-white shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -551,10 +551,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         transition={{ duration: 0.6, ease: 'easeOut' }}
                         className={`w-full rounded-t-lg transition-all ${
                           isHovered
-                            ? 'bg-[#ffcc00] shadow-md'
+                            ? 'bg-gold-400 shadow-md'
                             : isPeak
                             ? 'bg-gradient-to-t from-red-600 to-amber-500'
-                            : 'bg-gradient-to-t from-[#143c14] to-emerald-500 dark:from-emerald-800 dark:to-emerald-400'
+                            : 'bg-gradient-to-t from-brand-900 to-emerald-500 dark:from-emerald-800 dark:to-emerald-400'
                         }`}
                       />
                     </div>
@@ -563,7 +563,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <span
                       className={`text-[10px] sm:text-xs font-semibold mt-2 truncate w-full text-center ${
                         isHovered
-                          ? 'text-[#143c14] dark:text-emerald-400 font-bold'
+                          ? 'text-brand-900 dark:text-emerald-400 font-bold'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -578,7 +578,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-xs bg-[#143c14] dark:bg-emerald-500 inline-block" />
+                  <span className="w-3 h-3 rounded-xs bg-brand-900 dark:bg-emerald-500 inline-block" />
                   <span>{metricMode === 'agendas' ? 'Jumlah Agenda' : metricMode === 'kbm' ? 'Hari KBM Efektif' : 'Jam Kegiatan'}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -595,7 +595,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <PieChartIcon className="w-5 h-5 text-[#143c14] dark:text-emerald-400" />
+              <PieChartIcon className="w-5 h-5 text-brand-900 dark:text-emerald-400" />
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
                 Kategori Kegiatan
               </h3>

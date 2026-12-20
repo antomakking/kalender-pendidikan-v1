@@ -35,64 +35,64 @@ export interface EventColorStyle {
 export const DISTINCT_EVENT_COLORS: EventColorStyle[] = [
   {
     hexColor: '#ffcc00',
-    bgSolid: 'bg-[#ffcc00] text-slate-950 font-bold hover:bg-[#e6b800]',
-    dotColor: 'bg-[#ffcc00]',
+    bgSolid: 'bg-gold-400 text-slate-950 font-bold hover:bg-gold-500',
+    dotColor: 'bg-gold-400',
     badgeBg: 'bg-amber-100 text-amber-950 border border-amber-300',
     textColor: 'text-slate-950',
     cellTint: 'bg-amber-100 border-amber-300 text-slate-900',
   },
   {
     hexColor: '#0284c7',
-    bgSolid: 'bg-[#0284c7] text-white font-bold hover:bg-[#0369a1]',
-    dotColor: 'bg-[#0284c7]',
+    bgSolid: 'bg-sky-600 text-white font-bold hover:bg-sky-700',
+    dotColor: 'bg-sky-600',
     badgeBg: 'bg-sky-100 text-sky-900 border border-sky-300',
     textColor: 'text-white',
     cellTint: 'bg-sky-100 border-sky-300 text-sky-950',
   },
   {
     hexColor: '#15803d',
-    bgSolid: 'bg-[#15803d] text-white font-bold hover:bg-[#166534]',
-    dotColor: 'bg-[#15803d]',
+    bgSolid: 'bg-green-700 text-white font-bold hover:bg-green-800',
+    dotColor: 'bg-green-700',
     badgeBg: 'bg-emerald-100 text-emerald-950 border border-emerald-300',
     textColor: 'text-white',
     cellTint: 'bg-emerald-100 border-emerald-300 text-emerald-950',
   },
   {
     hexColor: '#7c3aed',
-    bgSolid: 'bg-[#7c3aed] text-white font-bold hover:bg-[#6d28d9]',
-    dotColor: 'bg-[#7c3aed]',
+    bgSolid: 'bg-violet-600 text-white font-bold hover:bg-violet-700',
+    dotColor: 'bg-violet-600',
     badgeBg: 'bg-purple-100 text-purple-950 border border-purple-300',
     textColor: 'text-white',
     cellTint: 'bg-purple-100 border-purple-300 text-purple-950',
   },
   {
     hexColor: '#ea580c',
-    bgSolid: 'bg-[#ea580c] text-white font-bold hover:bg-[#c2410c]',
-    dotColor: 'bg-[#ea580c]',
+    bgSolid: 'bg-orange-600 text-white font-bold hover:bg-orange-700',
+    dotColor: 'bg-orange-600',
     badgeBg: 'bg-orange-100 text-orange-950 border border-orange-300',
     textColor: 'text-white',
     cellTint: 'bg-orange-100 border-orange-300 text-orange-950',
   },
   {
     hexColor: '#0d9488',
-    bgSolid: 'bg-[#0d9488] text-white font-bold hover:bg-[#0f766e]',
-    dotColor: 'bg-[#0d9488]',
+    bgSolid: 'bg-teal-600 text-white font-bold hover:bg-teal-700',
+    dotColor: 'bg-teal-600',
     badgeBg: 'bg-teal-100 text-teal-950 border border-teal-300',
     textColor: 'text-white',
     cellTint: 'bg-teal-100 border-teal-300 text-teal-950',
   },
   {
     hexColor: '#db2777',
-    bgSolid: 'bg-[#db2777] text-white font-bold hover:bg-[#be185d]',
-    dotColor: 'bg-[#db2777]',
+    bgSolid: 'bg-pink-600 text-white font-bold hover:bg-pink-700',
+    dotColor: 'bg-pink-600',
     badgeBg: 'bg-pink-100 text-pink-950 border border-pink-300',
     textColor: 'text-white',
     cellTint: 'bg-pink-100 border-pink-300 text-pink-950',
   },
   {
     hexColor: '#4f46e5',
-    bgSolid: 'bg-[#4f46e5] text-white font-bold hover:bg-[#4338ca]',
-    dotColor: 'bg-[#4f46e5]',
+    bgSolid: 'bg-indigo-600 text-white font-bold hover:bg-indigo-700',
+    dotColor: 'bg-indigo-600',
     badgeBg: 'bg-indigo-100 text-indigo-950 border border-indigo-300',
     textColor: 'text-white',
     cellTint: 'bg-indigo-100 border-indigo-300 text-indigo-950',
@@ -101,8 +101,8 @@ export const DISTINCT_EVENT_COLORS: EventColorStyle[] = [
 
 export const HOLIDAY_COLOR_STYLE: EventColorStyle = {
   hexColor: '#dc2626',
-  bgSolid: 'bg-[#dc2626] text-white font-bold hover:bg-[#b91c1c]',
-  dotColor: 'bg-[#dc2626]',
+  bgSolid: 'bg-red-600 text-white font-bold hover:bg-red-700',
+  dotColor: 'bg-red-600',
   badgeBg: 'bg-rose-100 text-rose-800 border border-rose-300',
   textColor: 'text-white',
   cellTint: 'bg-rose-100 border-rose-300 text-rose-900',
@@ -209,22 +209,22 @@ export const YearView: React.FC<YearViewProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: idx * 0.03, ease: 'easeOut' }}
               whileHover={{ y: -2, transition: { duration: 0.15 } }}
-              className="bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 rounded-xl p-3 shadow-xs hover:border-[#143c14]/50 dark:hover:border-emerald-500/50 transition-colors flex flex-col justify-start"
+              className="bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 rounded-xl p-3 shadow-xs hover:border-brand-900/50 dark:hover:border-emerald-500/50 transition-colors flex flex-col justify-start"
             >
               <div>
                 {/* Month Card Header */}
-                <div className="bg-[#143c14] dark:bg-emerald-950 text-white py-1.5 px-3 rounded-lg flex items-center justify-between shadow-2xs mb-2">
+                <div className="bg-brand-900 dark:bg-emerald-950 text-white py-1.5 px-3 rounded-lg flex items-center justify-between shadow-2xs mb-2">
                   <div className="flex items-center gap-1.5">
                     <span className="font-black text-xs tracking-wider uppercase text-white">
                       {label}
                     </span>
-                    <span className="text-[9px] font-bold px-1.5 py-0.2 text-[#143c14] bg-[#ffcc00] rounded">
+                    <span className="text-[9px] font-bold px-1.5 py-0.2 text-brand-900 bg-gold-400 rounded">
                       {semester}
                     </span>
                   </div>
                   <button
                     onClick={() => onJumpToMonth(year, month)}
-                    className="text-[10px] font-bold text-[#ffcc00] hover:text-white transition-colors cursor-pointer"
+                    className="text-[10px] font-bold text-gold-400 hover:text-white transition-colors cursor-pointer"
                   >
                     Buka →
                   </button>
@@ -232,13 +232,13 @@ export const YearView: React.FC<YearViewProps> = ({
 
                 {/* Day Letters: Red for Ahad, Green for Senin-Sabtu */}
                 <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-black mb-1.5">
-                  <span className="bg-[#dc2626] text-white py-0.5 rounded-xs">A</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">R</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">K</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">J</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
+                  <span className="bg-red-600 text-white py-0.5 rounded-xs">A</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">R</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">K</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">J</span>
+                  <span className="bg-brand-900 dark:bg-emerald-900 text-white py-0.5 rounded-xs">S</span>
                 </div>
 
                 {/* Mini Day Cells */}
@@ -290,7 +290,7 @@ export const YearView: React.FC<YearViewProps> = ({
                         style={multiGradient ? { background: multiGradient } : undefined}
                         className={`py-1 rounded-md flex flex-col items-center justify-center ${dayEvents.length > 0 || onSelectDate ? 'cursor-pointer' : 'cursor-default'} transition-all relative group/day hover:z-50 ${
                           isToday
-                            ? 'bg-[#143c14] dark:bg-emerald-700 text-white font-black ring-2 ring-[#ffcc00]'
+                            ? 'bg-brand-900 dark:bg-emerald-700 text-white font-black ring-2 ring-gold-400'
                             : multiGradient
                             ? 'text-white font-black scale-[0.98] shadow-2xs ring-1 ring-white/40 hover:brightness-110'
                             : eventStyle
@@ -319,7 +319,7 @@ export const YearView: React.FC<YearViewProps> = ({
                               <span className="font-bold text-white leading-tight">
                                 {formatIndonesianDate(dateStr, { withDayName: true })}
                               </span>
-                              <span className="px-1.5 py-0.2 rounded bg-[#ffcc00] text-slate-950 text-[9px] font-black shrink-0">
+                              <span className="px-1.5 py-0.2 rounded bg-gold-400 text-slate-950 text-[9px] font-black shrink-0">
                                 {dayEvents.length} Agenda
                               </span>
                             </div>
@@ -431,8 +431,8 @@ export const YearView: React.FC<YearViewProps> = ({
       </div>
 
       {/* Bottom Institutional Disclaimer Banner */}
-      <div className="bg-[#143c14] dark:bg-emerald-950 text-white rounded-xl p-3 text-center text-xs font-bold border-t-2 border-[#ffcc00] shadow-xs">
-        <span className="text-[#ffcc00] tracking-wider uppercase mr-1">PERHATIAN:</span>
+      <div className="bg-brand-900 dark:bg-emerald-950 text-white rounded-xl p-3 text-center text-xs font-bold border-t-2 border-gold-400 shadow-xs">
+        <span className="text-gold-400 tracking-wider uppercase mr-1">PERHATIAN:</span>
         Jadwal dapat berubah mengikuti informasi dari Pemerintah dan Yayasan. Seluruh perubahan jadwal akan diumumkan melalui surat edaran resmi.
       </div>
     </div>

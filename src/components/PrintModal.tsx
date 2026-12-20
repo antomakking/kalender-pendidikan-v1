@@ -241,7 +241,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                       className="border border-slate-300 rounded-lg p-2 bg-white flex flex-col justify-between shadow-2xs"
                     >
                       {/* Month Header Banner */}
-                      <div className="bg-[#143c14] text-white text-[10.5px] font-black tracking-wide text-center py-1 rounded mb-1.5 uppercase">
+                      <div className="bg-brand-900 text-white text-[10.5px] font-black tracking-wide text-center py-1 rounded mb-1.5 uppercase">
                         {label}
                       </div>
 
@@ -250,7 +250,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
                         {DAY_NAMES_ID.map((dName, idx) => (
                           <span
                             key={dName}
-                            className={`py-0.5 rounded-xs ${idx === 0 ? 'bg-[#dc2626] text-white font-extrabold' : 'bg-[#143c14] text-white'}`}
+                            className={`py-0.5 rounded-xs ${idx === 0 ? 'bg-red-600 text-white font-extrabold' : 'bg-brand-900 text-white'}`}
                           >
                             {dName.slice(0, 3)}
                           </span>

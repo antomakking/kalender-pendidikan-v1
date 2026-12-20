@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 onClick={this.handleReload}
-                className="w-full sm:w-auto px-4 py-2.5 bg-[#143c14] hover:bg-[#0f2e0f] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 bg-brand-900 hover:bg-brand-950 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 Muat Ulang Halaman

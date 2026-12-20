@@ -112,12 +112,12 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-[#143c14]/20 dark:border-emerald-800/60 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-brand-900/20 dark:border-emerald-800/60 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="bg-[#143c14] dark:bg-emerald-950 text-white p-4 sm:p-5 border-b-4 border-[#ffcc00] dark:border-emerald-500 flex items-center justify-between shrink-0">
+        <div className="bg-brand-900 dark:bg-emerald-950 text-white p-4 sm:p-5 border-b-4 border-gold-400 dark:border-emerald-500 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#ffcc00] text-[#143c14] flex items-center justify-center font-black shadow-xs">
-              <Calendar className="w-5 h-5 text-[#143c14]" />
+            <div className="w-10 h-10 rounded-xl bg-gold-400 text-brand-900 flex items-center justify-center font-black shadow-xs">
+              <Calendar className="w-5 h-5 text-brand-900" />
             </div>
             <div>
               <h3 className="font-black text-base sm:text-lg tracking-tight text-white leading-snug">
@@ -151,13 +151,13 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 onClick={() => setScope('all')}
                 className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
                   scope === 'all'
-                    ? 'border-[#143c14] dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-[#143c14] dark:ring-emerald-500'
+                    ? 'border-brand-900 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-brand-900 dark:ring-emerald-500'
                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
                 }`}
               >
                 <div className="font-extrabold text-slate-900 dark:text-slate-100 flex items-center justify-between">
                   <span>Seluruh Kalender</span>
-                  <span className="bg-[#143c14] dark:bg-emerald-700 text-white text-[10px] px-1.5 py-0.2 rounded font-bold">
+                  <span className="bg-brand-900 dark:bg-emerald-700 text-white text-[10px] px-1.5 py-0.2 rounded font-bold">
                     {events.length}
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 onClick={() => setScope('ganjil')}
                 className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
                   scope === 'ganjil'
-                    ? 'border-[#143c14] dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-[#143c14] dark:ring-emerald-500'
+                    ? 'border-brand-900 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-brand-900 dark:ring-emerald-500'
                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
                 }`}
               >
@@ -191,7 +191,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 onClick={() => setScope('genap')}
                 className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
                   scope === 'genap'
-                    ? 'border-[#143c14] dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-[#143c14] dark:ring-emerald-500'
+                    ? 'border-brand-900 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-brand-900 dark:ring-emerald-500'
                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
                 }`}
               >
@@ -211,13 +211,13 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 onClick={() => setScope('category')}
                 className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
                   scope === 'category'
-                    ? 'border-[#143c14] dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-[#143c14] dark:ring-emerald-500'
+                    ? 'border-brand-900 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-1 ring-brand-900 dark:ring-emerald-500'
                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-800'
                 }`}
               >
                 <div className="font-extrabold text-slate-900 dark:text-slate-100 flex items-center justify-between">
                   <span>Berdasarkan Kategori</span>
-                  <Filter className="w-3.5 h-3.5 text-[#143c14] dark:text-emerald-400" />
+                  <Filter className="w-3.5 h-3.5 text-brand-900 dark:text-emerald-400" />
                 </div>
                 <p className="text-slate-500 text-[11px] mt-1">
                   Pilih kategori tertentu saja
@@ -229,7 +229,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 onClick={() => setScope('custom')}
                 className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer sm:col-span-2 ${
                   scope === 'custom'
-                    ? 'border-[#143c14] bg-emerald-50/60 ring-1 ring-[#143c14]'
+                    ? 'border-brand-900 bg-emerald-50/60 ring-1 ring-brand-900'
                     : 'border-slate-200 hover:border-slate-300 bg-white'
                 }`}
               >
@@ -263,7 +263,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                       onClick={() => setSelectedCategory(catKey)}
                       className={`px-3 py-1.5 rounded-lg font-bold border transition-colors cursor-pointer ${
                         isSelected
-                          ? `${cat.bgSolid} shadow-xs ring-2 ring-[#143c14]/20`
+                          ? `${cat.bgSolid} shadow-xs ring-2 ring-brand-900/20`
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -286,7 +286,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                     value={searchFilter}
                     onChange={(e) => setSearchFilter(e.target.value)}
                     placeholder="Cari agenda untuk dipilih..."
-                    className="w-full text-xs pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#143c14]"
+                    className="w-full text-xs pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-brand-900"
                   />
                 </div>
                 <div className="flex items-center gap-2 text-xs font-semibold shrink-0">
@@ -318,7 +318,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                       key={evt.id}
                       className={`flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer select-none transition-colors ${
                         isChecked
-                          ? 'bg-emerald-50/80 border-[#143c14]/40'
+                          ? 'bg-emerald-50/80 border-brand-900/40'
                           : 'bg-white border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -326,7 +326,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleToggleEvent(evt.id)}
-                        className="mt-0.5 rounded text-[#143c14] focus:ring-[#143c14]"
+                        className="mt-0.5 rounded text-brand-900 focus:ring-brand-900"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
@@ -351,13 +351,13 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
           )}
 
           {/* Step 2: Summary & Export Buttons */}
-          <div className="bg-[#143c14]/5 border-2 border-[#143c14]/20 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="bg-brand-900/5 border-2 border-brand-900/20 rounded-2xl p-4 sm:p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                   Total Agenda Siap Diekspor:
                 </span>
-                <span className="text-xl sm:text-2xl font-black text-[#143c14] tabular-nums">
+                <span className="text-xl sm:text-2xl font-black text-brand-900 tabular-nums">
                   {eventsToExport.length} Kegiatan
                 </span>
               </div>
@@ -368,7 +368,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                   type="button"
                   onClick={handleDownload}
                   disabled={eventsToExport.length === 0}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-black text-slate-950 bg-[#ffcc00] hover:bg-[#eab308] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-black text-slate-950 bg-gold-400 hover:bg-gold-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-slate-950 stroke-[2.5]" />
                   <span>Unduh Berkas iCal (.ics)</span>
@@ -380,9 +380,9 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                     href={getGoogleCalendarUrl(eventsToExport[0])}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-white bg-[#143c14] hover:bg-[#0f2c0f] rounded-xl transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-white bg-brand-900 hover:bg-brand-950 rounded-xl transition-colors shadow-sm"
                   >
-                    <ExternalLink className="w-4 h-4 text-[#ffcc00]" />
+                    <ExternalLink className="w-4 h-4 text-gold-400" />
                     <span>Buka Google Calendar Langsung</span>
                   </a>
                 )}
@@ -398,7 +398,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
                 href={googleCalendarImportUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#143c14] hover:underline font-bold"
+                className="inline-flex items-center gap-1 text-brand-900 hover:underline font-bold"
               >
                 <span>Buka Halaman Impor Google Calendar</span>
                 <ExternalLink className="w-3 h-3" />
@@ -409,7 +409,7 @@ export const ExportICalModal: React.FC<ExportICalModalProps> = ({
           {/* Step 3: Interactive Visual Guide for Google Calendar */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2.5">
             <div className="flex items-center gap-2 font-bold text-slate-900">
-              <Info className="w-4 h-4 text-[#143c14] shrink-0" />
+              <Info className="w-4 h-4 text-brand-900 shrink-0" />
               <span>Panduan Mudah Memasukkan Jadwal ke Google Calendar Anda</span>
             </div>
 
