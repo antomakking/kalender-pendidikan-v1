@@ -457,7 +457,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
               <p className="font-extrabold text-slate-900 underline tracking-wide">
                 Anto, S.E.I., M.E., Gr., MCF.
               </p>
-              <p className="text-[9px] text-slate-500">NIP. 19840615 20201001 01 04</p>
+              <p className="text-[9px] text-slate-500">NIY 19840615 20201001 01 04</p>
             </div>
           </div>
         </div>
